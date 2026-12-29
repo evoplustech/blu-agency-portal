@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpqp5me5k0c73dscri0",
+ "submitted_at": "2026-12-29T12:52:32Z",
+ "findings": [
+  {
+   "title": "Approvals filters and per-row Open controls are clipped on 390px mobile",
+   "severity": "MEDIUM",
+   "screen": "https://blu-agency-portal--5e77ur81.preview.emergentagent.com/approvals at 390px",
+   "steps": "1. Sign in as coordinator. 2. Set viewport to 390x844. 3. Open Approvals. 4. Inspect status filter pills and the approval table.",
+   "observed": "Approvals renders a wide table and horizontally overflowing filter row without a usable mobile presentation; key status/evidence and per-row Open controls are clipped.",
+   "expected": "Flow N requires visible status filters and navigation/controls to remain usable and not clipped at 390px mobile width.",
+   "evidence": "390px screenshot shows the Approvals table cut at the STATUS column; evidence/due and Open action are outside the viewport. The filter pills continue beyond the right edge, with 'Changes Requested' visibly truncated. ui.state lists Open links, but they are not visible in the rendered mobile layout."
+  }
+ ],
+ "coverage": "Coordinator mobile Approvals screen at 390px; checked status filter pills and approval rows/open controls."
+}

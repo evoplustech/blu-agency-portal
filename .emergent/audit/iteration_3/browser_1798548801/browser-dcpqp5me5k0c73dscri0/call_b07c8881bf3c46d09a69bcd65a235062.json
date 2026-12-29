@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpqp5me5k0c73dscri0",
+ "submitted_at": "2026-12-29T12:52:05Z",
+ "findings": [
+  {
+   "title": "Agency workspace table is clipped and row controls are not usable at 390px",
+   "severity": "MEDIUM",
+   "screen": "https://blu-agency-portal--5e77ur81.preview.emergentagent.com/workspace at 390px",
+   "steps": "1. Sign in as coordinator. 2. Set viewport to 390x844. 3. Open Agency workspace. 4. Inspect the Drafts to write table.",
+   "observed": "Agency workspace list is rendered as a desktop-width table clipped by the 390px viewport, with the ACCOUNT column and associated row content/actions cut off.",
+   "expected": "Flow N requires navigation, lists, and controls to be usable and not clipped at 390px mobile width; the workspace list should expose its columns/actions accessibly.",
+   "evidence": "At 390px screenshot, the Drafts to write table shows SLOT and BRIEF but the ACCOUNT header is cut to 'AC' at the right edge; row content is visibly truncated and action controls are not visible in the viewport. ui.state still lists Submit draft links, but they are below/right of the clipped table layout."
+  }
+ ],
+ "coverage": "Coordinator mobile workspace at 390px; checked rendered lists and per-row controls."
+}

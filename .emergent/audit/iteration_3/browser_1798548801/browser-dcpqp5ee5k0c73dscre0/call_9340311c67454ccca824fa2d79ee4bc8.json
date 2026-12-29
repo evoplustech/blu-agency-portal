@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpqp5ee5k0c73dscre0",
+ "submitted_at": "2026-12-29T12:50:53Z",
+ "findings": [
+  {
+   "title": "Provided owner account is not associated with an organisation",
+   "severity": "HIGH",
+   "screen": "Signed-in landing page (/)",
+   "steps": "1. Open /sign-in. 2. Enter bbownertest+clerk_test@example.com. 3. Enter password Test-pass-12345!. 4. Enter verification code 424242. 5. Wait for redirect.",
+   "observed": "The account has no organisation membership and is blocked at the invitation screen; no owner session or Settings navigation is available.",
+   "expected": "The provided throwaway account was set as owner by the previous ownership test and should enter the BluBridge organisation with owner access so Settings and the Ownership card can be opened.",
+   "evidence": "After successful password and 424242 verification, the app rendered: \"You need an invitation\" and \"bbownertest+clerk_test@example.com is signed in but does not belong to an organisation yet. Paste the private invitation link you received.\" The only controls were an invitation-link textbox, disabled Accept invitation, and Sign out."
+  }
+ ],
+ "coverage": "Started Flow K at /sign-in and signed in with the provided bbownertest credentials and verification code. Could not reach Settings or ownership transfer because the authenticated account is not associated with an organisation; per task instructions I did not modify roles or database records."
+}

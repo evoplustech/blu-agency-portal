@@ -207,6 +207,100 @@
       ],
       "why": "Sign-in and shared navigation and filter styling changed",
       "status": "failed"
+    },
+    {
+      "flow": "K",
+      "name": "Throwaway owner transfers ownership and invitee gains access",
+      "run": "7500fc26aba330cc83737d8a7ef00d8737b2b36e",
+      "screens": [
+        "/settings",
+        "/invite/:token",
+        "/",
+        "/agencies"
+      ],
+      "requirements": [
+        "R-013",
+        "R-015",
+        "R-201",
+        "R-203",
+        "R-204",
+        "R-205",
+        "R-208",
+        "R-212",
+        "R-216"
+      ],
+      "why": "Explicitly requested ownership transfer and acceptance",
+      "status": "not finished"
+    },
+    {
+      "flow": "L",
+      "name": "Ownership invitation reauthentication resend and cancel",
+      "run": "7500fc26aba330cc83737d8a7ef00d8737b2b36e",
+      "screens": [
+        "/settings",
+        "/invite/:token"
+      ],
+      "requirements": [
+        "R-015",
+        "R-193",
+        "R-197",
+        "R-198",
+        "R-199",
+        "R-211",
+        "R-212"
+      ],
+      "why": "New secure invitation lifecycle and error handling",
+      "status": "failed"
+    },
+    {
+      "flow": "M",
+      "name": "Fresh campaign to draft approval and verified publication",
+      "run": "7500fc26aba330cc83737d8a7ef00d8737b2b36e",
+      "screens": [
+        "/campaigns",
+        "/workspace",
+        "/accounts",
+        "/slots/:id",
+        "/approvals",
+        "/publications"
+      ],
+      "requirements": [
+        "R-034",
+        "R-043",
+        "R-055",
+        "R-068",
+        "R-079",
+        "R-090",
+        "R-096",
+        "R-182",
+        "R-183",
+        "R-184",
+        "R-185",
+        "R-210"
+      ],
+      "why": "Explicitly requested full approval loop and changed draft actions",
+      "status": "failed"
+    },
+    {
+      "flow": "N",
+      "name": "Non-owner portal navigation and private settings",
+      "run": "7500fc26aba330cc83737d8a7ef00d8737b2b36e",
+      "screens": [
+        "/settings",
+        "/workspace",
+        "/approvals",
+        "/publications",
+        "/campaigns/:id"
+      ],
+      "requirements": [
+        "R-013",
+        "R-114",
+        "R-188",
+        "R-190",
+        "R-211"
+      ],
+      "why": "Owner-only access and safe navigation regression across roles",
+      "status": "failed"
     }
   ]
 }

@@ -71,9 +71,7 @@ Standing rules from the user:
 ## Backlog
 P0 (phase 2, agreed)
 - CSV templates, import preview with row-level errors and duplicate checks (accounts, drafts, evidence).
-- Permission-controlled CSV export of publication/reporting fields.
 - Benchmark correction workflow: supersede a source version, pause affected slots, require reconfirmation.
-- Owner management and ownership transfer in Settings (invite owner, verification + acceptance, one owner minimum).
 - Campaign closure and removing a promised post from scope.
 P1 (from review, not yet done)
 - Bind a slot to its approved account so a draft cannot be submitted against a pending/unrelated account.

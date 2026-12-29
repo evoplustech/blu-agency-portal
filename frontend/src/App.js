@@ -136,20 +136,33 @@ function NoAccess({ me, refetch }) {
   const [link, setLink] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [ownerInvite, setOwnerInvite] = useState(null);
   const accept = async (token) => {
     setBusy(true);
     setError("");
     try {
-      try {
-        await api.post("/invitations/accept", { token });
-      } catch (first) {
-        // Ownership invitations are accepted on their own route.
-        await api.post("/ownership/accept", { token });
-      }
+      await api.post("/invitations/accept", { token });
       localStorage.removeItem(INVITE_KEY);
       await refetch();
     } catch (e) {
+      // Ownership invitations are never accepted automatically: they need an explicit confirmation.
+      if (/ownership|owner/i.test(e.message)) {
+        setOwnerInvite(token);
+      } else {
+        localStorage.removeItem(INVITE_KEY);
+        setError(e.message);
+      }
+    }
+    setBusy(false);
+  };
+  const acceptOwnership = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      await api.post("/ownership/accept", { token: ownerInvite });
       localStorage.removeItem(INVITE_KEY);
+      await refetch();
+    } catch (e) {
       setError(e.message);
     }
     setBusy(false);
@@ -159,6 +172,23 @@ function NoAccess({ me, refetch }) {
     if (t) accept(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  if (ownerInvite) {
+    return (
+      <AuthFrame>
+        <div data-testid="owner-invite-page" className="w-full max-w-md rounded-2xl border border-[#DED8CC] bg-[#FFFDF7] p-8">
+          <h2 className="text-2xl font-semibold tracking-tight text-[#0F1D3D]">Accept BluBridge ownership</h2>
+          <p className="mt-3 text-sm text-slate-600">
+            {me.email} has been invited to own the BluBridge portal. Owner access is granted only when you confirm it here.
+          </p>
+          {error && <p data-testid="owner-invite-error" className="mt-3 text-sm text-rose-700">{error}</p>}
+          <div className="mt-6 flex gap-2">
+            <Button data-testid="owner-invite-accept-button" disabled={busy} className="bg-[#0B1B3C] hover:bg-[#15295A]" onClick={acceptOwnership}>Accept owner access</Button>
+            <Button variant="outline" data-testid="owner-invite-decline-button" onClick={() => { localStorage.removeItem(INVITE_KEY); setOwnerInvite(null); }}>Not now</Button>
+          </div>
+        </div>
+      </AuthFrame>
+    );
+  }
   return (
     <AuthFrame>
       <div data-testid="no-access-page" className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-8">

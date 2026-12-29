@@ -19,6 +19,7 @@ export const STATUS = {
   superseded: ["Superseded", "bg-slate-100 text-slate-600 border-[#CFC8B9]", "bg-slate-400"],
   accepted: ["Accepted", "bg-emerald-50 text-emerald-800 border-emerald-300", "bg-emerald-600"],
   expired: ["Expired", "bg-slate-100 text-slate-600 border-[#CFC8B9]", "bg-slate-400"],
+  cancelled: ["Cancelled", "bg-slate-100 text-slate-600 border-[#CFC8B9]", "bg-slate-400"],
   revoked: ["Revoked", "bg-rose-50 text-rose-800 border-rose-300", "bg-rose-600"],
   reported: ["Evidence submitted", "bg-indigo-50 text-indigo-800 border-indigo-300", "bg-indigo-500"],
   more_proof_requested: ["More proof requested", "bg-orange-50 text-orange-800 border-orange-300", "bg-orange-500"],

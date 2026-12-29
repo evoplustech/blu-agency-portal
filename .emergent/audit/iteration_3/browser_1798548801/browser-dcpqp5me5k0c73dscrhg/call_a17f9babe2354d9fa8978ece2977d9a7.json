@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpqp5me5k0c73dscrhg",
+ "submitted_at": "2026-12-29T12:52:39Z",
+ "findings": [
+  {
+   "title": "Assigned reviewer cannot see the new campaign approval",
+   "severity": "HIGH",
+   "screen": "Reviewer /approvals",
+   "steps": "1. Owner created Browser M approval loop with Northlight Media and one promised post, leaving the default reviewer access shown in the creation dialog. 2. Coordinator proposed Browser M Creator, submitted the link-only draft, and confirmed slot status In review. 3. Signed out and signed in as bbreviewer+clerk_test@example.com. 4. Opened Approvals and selected/inspected In Review and campaign filters.",
+   "observed": "bbreviewer can sign in but has no access to Browser M approval loop or its in-review post. The campaign creation dialog had defaulted the reviewer access to bbflowd+clerk_test rather than bbreviewer, and there was no indication that the required reviewer account lacked access.",
+   "expected": "The assigned reviewer should be able to find the new Browser M post in Approvals with campaign/status filters and approve both the proposed account and content.",
+   "evidence": "Reviewer dashboard visibly showed “0 Drafts in review”; Approvals page with filters Everything/In Review and campaign options only “All campaigns | Checkpoint 42 benchmark story” showed “Nothing here right now.” The newly created Browser M approval loop was absent."
+  }
+ ],
+ "coverage": "Owner created Browser M approval loop, coordinator proposed Browser M Creator, submitted a draft, verified In review/reload, and added a conversation. Reviewer sign-in and Approvals screen tested; publication loop not reached because reviewer could not see the new campaign/post."
+}

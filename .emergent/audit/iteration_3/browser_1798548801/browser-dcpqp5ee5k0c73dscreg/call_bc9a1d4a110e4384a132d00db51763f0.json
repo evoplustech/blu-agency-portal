@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpqp5ee5k0c73dscreg",
+ "submitted_at": "2026-12-29T12:51:03Z",
+ "findings": [
+  {
+   "title": "Incorrect re-authentication password fails silently",
+   "severity": "MEDIUM",
+   "screen": "Settings \u003e Transfer ownership confirmation dialog",
+   "steps": "Sign in as bbowner+clerk_test@example.com; open Settings; click Transfer ownership; enter Browser L Lifecycle and bbintruder+clerk_test@example.com; uncheck Step down; Continue; enter wrong-password; click Send ownership invitation.",
+   "observed": "The request failed, but the UI gave no visible feedback; it still showed the confirmation form and the send button, leaving the user unable to tell why it did not proceed.",
+   "expected": "Incorrect password must produce a visible error without success.",
+   "evidence": "After typing wrong-password and clicking Send ownership invitation, the dialog remained open with no inline error, alert, or toast; the only evidence was [failed requests] POST 403 /api/ownership/invitations."
+  }
+ ],
+ "coverage": "Flow L wrong re-authentication check on Settings \u003e Transfer ownership."
+}

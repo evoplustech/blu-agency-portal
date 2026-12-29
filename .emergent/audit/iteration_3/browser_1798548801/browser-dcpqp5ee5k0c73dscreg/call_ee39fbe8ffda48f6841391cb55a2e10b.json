@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpqp5ee5k0c73dscreg",
+ "submitted_at": "2026-12-29T12:52:15Z",
+ "findings": [
+  {
+   "title": "Cancelled ownership invitation is displayed as Revoked",
+   "severity": "MEDIUM",
+   "screen": "Settings \u003e Ownership table",
+   "steps": "On the Browser L Lifecycle pending row click Cancel; accept the confirmation; observe the row; reload Settings; observe the same row.",
+   "observed": "Cancellation persisted as a Revoked status, not Cancelled, so the required user-facing status is never shown.",
+   "expected": "Cancel the Browser L invitation and confirm the row reads Cancelled after reload.",
+   "evidence": "After clicking Cancel and accepting the confirmation, the ownership row showed `Additional owner Revoked`; after page.reload() it still showed `Additional owner Revoked`. Audit trail showed ownership.invitation_cancelled, but the row label remained Revoked."
+  }
+ ],
+ "coverage": "Flow L cancellation persistence on Settings \u003e Ownership, including reload."
+}

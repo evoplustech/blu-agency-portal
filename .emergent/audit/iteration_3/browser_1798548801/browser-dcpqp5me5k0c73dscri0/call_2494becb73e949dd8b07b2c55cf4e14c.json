@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpqp5me5k0c73dscri0",
+ "submitted_at": "2026-12-29T12:52:24Z",
+ "findings": [
+  {
+   "title": "Publications filters and table actions are clipped on 390px mobile",
+   "severity": "MEDIUM",
+   "screen": "https://blu-agency-portal--5e77ur81.preview.emergentagent.com/publications at 390px",
+   "steps": "1. Sign in as coordinator. 2. Set viewport to 390x844. 3. Open Publications. 4. Inspect filter pills and the publication table.",
+   "observed": "Publications uses a wide non-responsive table/filter layout that overflows the viewport; row status/evidence/action content is clipped off the right side.",
+   "expected": "Flow N requires lists, visible status filters, navigation, and controls to remain usable and not clipped at 390px mobile width.",
+   "evidence": "390px screenshot shows only the left portion of the Publications table: SLOT/CAMPAIGN/ACCOUNT and a partial STATUS column are visible, while evidence/due/action columns are off-screen. The filter row is also cut after 'Published Awaiting Verificati…'. ui.state lists Open links, but they are not visible/usable in the rendered viewport."
+  }
+ ],
+ "coverage": "Coordinator mobile Publications screen at 390px; checked status filters and publication rows."
+}

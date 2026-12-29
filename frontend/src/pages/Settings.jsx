@@ -15,19 +15,29 @@ function OwnershipCard() {
   const [step, setStep] = useState("form");
   const [form, setForm] = useState(emptyTransfer);
   const [link, setLink] = useState("");
+  const [error, setError] = useState("");
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
   const copy = (value) => navigator.clipboard?.writeText(value).then(() => toast.success("Link copied"), () => toast.error("Copy the link manually"));
-  const start = () => { setForm(emptyTransfer); setLink(""); setStep("form"); setOpen(true); };
+  const start = () => { setForm(emptyTransfer); setLink(""); setError(""); setStep("form"); setOpen(true); };
   const submit = async () => {
-    const r = await act(() => api.post("/ownership/invitations", {
-      name: form.name.trim(), email: form.email.trim(), expires_in_days: Number(form.expires_in_days),
-      transfer: form.transfer, password: form.password || null, confirm_phrase: form.confirm_phrase || null,
-    }), form.transfer ? "Ownership invitation sent" : "Owner invitation sent");
-    if (r) { setLink(r.link); setStep("sent"); refetch(); }
+    setError("");
+    try {
+      const r = await api.post("/ownership/invitations", {
+        name: form.name.trim(), email: form.email.trim(), expires_in_days: Number(form.expires_in_days),
+        transfer: form.transfer, password: form.password || null, confirm_phrase: form.confirm_phrase || null,
+      });
+      toast.success(form.transfer ? "Ownership invitation sent" : "Owner invitation sent");
+      setLink(r.link);
+      setStep("sent");
+      refetch();
+    } catch (e) {
+      setError(e.message);
+      toast.error(e.message);
+    }
   };
   const resend = async (id) => {
     const r = await act(() => api.post(`/ownership/invitations/${id}/resend`), "Invitation resent with a new link");
-    if (r) { refetch(); copy(r.link); }
+    if (r) { refetch(); setForm({ ...emptyTransfer, email: "" }); setLink(r.link); setStep("sent"); setOpen(true); }
   };
   return (
     <Card title="Ownership" testid="settings-ownership"
@@ -42,7 +52,7 @@ function OwnershipCard() {
             <tr key={i.id} data-testid={`ownership-row-${i.id}`}>
               <td className={td}><p className="font-medium">{i.invitee_name || "—"}</p><p className="text-xs text-slate-500">{i.email}</p></td>
               <td className={`${td} text-xs`}>{i.transfer ? `Transfer from ${i.transfer_from_name || "owner"}` : "Additional owner"}</td>
-              <td className={td}><StatusBadge status={i.status === "cancelled" ? "revoked" : i.status} testid={`ownership-status-${i.id}`} />
+              <td className={td}><StatusBadge status={i.status} testid={`ownership-status-${i.id}`} />
                 {i.accepted_at && <p className="mt-1 text-xs text-slate-500">by {i.accepted_by_name} · {fmt(i.accepted_at)}</p>}</td>
               <td className={`${td} font-mono text-xs`}>{fmt(i.expires_at)}</td>
               <td className={td}>
@@ -83,6 +93,7 @@ function OwnershipCard() {
               <input data-testid="ownership-password-input" type="password" autoComplete="current-password" className={inputCls} placeholder="Your password" value={form.password} onChange={set("password")} />
             </Field>
             <input data-testid="ownership-phrase-input" className={inputCls} placeholder="or type TRANSFER" value={form.confirm_phrase} onChange={set("confirm_phrase")} />
+            {error && <p data-testid="ownership-error" className="text-sm font-medium text-rose-700">{error}</p>}
             <div className="flex gap-2">
               <Button data-testid="ownership-confirm-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" disabled={!form.password && !form.confirm_phrase} onClick={submit}>Send ownership invitation</Button>
               <Button variant="outline" data-testid="ownership-back-button" onClick={() => setStep("form")}>Back</Button>
@@ -91,7 +102,7 @@ function OwnershipCard() {
         )}
         {step === "sent" && (
           <div className="space-y-3" data-testid="ownership-sent-step">
-            <p className="text-sm text-slate-600">The invitation email is on its way. This private link is shown once — share it only with {form.email}.</p>
+            <p className="text-sm text-slate-600">{form.email ? `The invitation email is on its way. This private link is shown once — share it only with ${form.email}.` : "This private link replaces the previous one and is shown once. Share it only with the invited person."}</p>
             <div className="flex gap-2">
               <input readOnly data-testid="ownership-link-output" className={`${inputCls} font-mono text-xs`} value={link} />
               <Button variant="outline" data-testid="ownership-copy-button" onClick={() => copy(link)}><Copy className="h-4 w-4" /></Button>

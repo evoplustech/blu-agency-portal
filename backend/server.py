@@ -313,15 +313,18 @@ async def accept_ownership(body: OwnerAcceptIn, p: dict = Depends(principal)):
     prof = await run_in_threadpool(clerk_profile, p["user_id"])
     if inv["email"] not in prof["verified"]:
         raise HTTPException(403, f'Sign in with {inv["email"]} and verify that address before accepting')
-    won = await db.invitations.update_one({"id": inv["id"], "status": "pending"},
+    if p.get("org_type") == "agency":
+        raise HTTPException(409, "An agency coordinator cannot also own BluBridge. Accept with a separate BluBridge account.")
+    claim = {"id": inv["id"], "status": "pending", "token_hash": inv["token_hash"], "expires_at": {"$gt": now_iso()}}
+    won = await db.invitations.update_one(claim,
                                           {"$set": {"status": "accepted", "accepted_at": now_iso(),
                                                     "accepted_by": p["user_id"], "accepted_by_name": p.get("name")}})
     if not won.modified_count:
-        raise HTTPException(410, "This invitation was already used")
+        raise HTTPException(410, "This invitation is no longer valid")
     brand_id = inv["brand_id"]
     await db.users.update_one({"user_id": p["user_id"]}, {"$set": {
         "role": "owner", "org_id": brand_id, "org_type": "brand", "brand_id": brand_id,
-        "email": inv["email"], "name": p.get("name") or inv.get("invitee_name"), "env": ENV}})
+        "name": p.get("name") or inv.get("invitee_name"), "env": ENV}})
     fresh = await db.users.find_one({"user_id": p["user_id"]}, {"_id": 0}) or {}
     if fresh.get("role") != "owner" or fresh.get("brand_id") != brand_id:
         await db.invitations.update_one({"id": inv["id"]}, {"$set": {"status": "pending"}, "$unset": {"accepted_at": "", "accepted_by": "", "accepted_by_name": ""}})
