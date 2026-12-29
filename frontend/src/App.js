@@ -51,7 +51,7 @@ const NetworkBackdrop = () => (
 );
 
 const AuthFrame = ({ children }) => (
-  <div data-testid="auth-container" className="grid min-h-screen bg-white lg:grid-cols-[1.05fr_1fr]">
+  <div data-testid="auth-container" className="grid min-h-screen bg-[#E8E4DC] lg:grid-cols-[1.05fr_1fr]">
     <aside className="relative hidden flex-col overflow-hidden px-14 py-12 text-slate-100 lg:flex" style={{ backgroundColor: BRAND_NAVY }}>
       <NetworkBackdrop />
       <img src="/blubridge-logo-white.svg" alt="BluBridge" data-testid="auth-logo-dark" className="relative h-7 w-auto self-start" />
@@ -71,11 +71,11 @@ const clerkCard = {
     card: "w-full bg-transparent shadow-none p-0 gap-5",
     header: "hidden",
     footer: "bg-transparent",
-    socialButtonsBlockButton: "h-11 rounded-lg border-slate-300 text-[15px] font-medium text-slate-800 hover:bg-slate-50",
-    dividerLine: "bg-slate-200",
+    socialButtonsBlockButton: "h-11 rounded-lg border-[#CFC8B9] bg-[#FFFDF7] text-[15px] font-medium text-[#0F1D3D] hover:bg-[#F3EFE7]",
+    dividerLine: "bg-[#DED8CC]",
     dividerText: "text-slate-400 text-xs uppercase tracking-widest",
-    formFieldLabel: "text-slate-700 text-sm font-medium",
-    formFieldInput: "h-11 rounded-lg border-slate-300 text-[15px]",
+    formFieldLabel: "text-[#0F1D3D] text-sm font-medium",
+    formFieldInput: "h-11 rounded-lg border-[#CFC8B9] bg-[#FFFDF7] text-[15px]",
     formButtonPrimary: "h-11 rounded-lg text-[15px] font-semibold normal-case shadow-sm",
   },
 };
@@ -83,8 +83,8 @@ const clerkCard = {
 const SignInPanel = ({ children, testid }) => (
   <div data-testid={testid} className="w-full max-w-[420px]">
     <img src="/blubridge-logo.svg" alt="BluBridge" data-testid="auth-logo-light" className="mb-9 h-6 w-auto lg:hidden" />
-    <div className="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-[0_1px_2px_rgba(4,18,58,0.04),0_12px_32px_-12px_rgba(4,18,58,0.18)] sm:p-9">
-      <h2 data-testid="auth-heading" className="text-2xl font-semibold tracking-tight text-slate-900">Welcome to BluBridge</h2>
+    <div className="rounded-2xl border border-[#DED8CC] bg-[#FFFDF7] p-7 shadow-[0_1px_2px_rgba(4,18,58,0.04),0_12px_32px_-12px_rgba(4,18,58,0.18)] sm:p-9">
+      <h2 data-testid="auth-heading" className="text-2xl font-semibold tracking-tight text-[#0F1D3D]">Welcome to BluBridge</h2>
       <p data-testid="auth-subheading" className="mt-2 text-sm text-slate-500">Sign in to your account to continue.</p>
       <div className="mt-7">{children}</div>
     </div>
