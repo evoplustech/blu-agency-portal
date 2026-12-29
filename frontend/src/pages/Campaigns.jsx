@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Plus, Megaphone, Send as SendIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useGet, useApi, useAct, useMe, fmt, isoToLocal, zonedToIso, tzLabel } from "@/lib/api";
-import { Page, Card, Table, td, Modal, Field, Sel, inputCls, Empty, StatusBadge, Mono, FilePicker, FileLinks } from "@/components/bits";
+import { Page, Card, Table, td, Modal, Field, Sel, inputCls, Empty, StatusBadge, Mono, FilePicker, FileLinks, Loader, NotFound } from "@/components/bits";
 import Conversation from "@/components/Conversation";
 
 const TZS = ["Asia/Kolkata", "UTC", "America/New_York", "Europe/London", "Asia/Singapore"];
@@ -156,7 +156,7 @@ export function CampaignDetail() {
   const act = useAct();
   const [params, setParams] = useSearchParams();
   const canWrite = me.permissions.includes("source:write");
-  const { data } = useGet(`/campaigns/${id}`);
+  const { data, error, isLoading } = useGet(`/campaigns/${id}`);
   const { data: slots } = useGet(`/slots?campaign_id=${id}`);
   const { data: agencies } = useGet(canWrite ? "/agencies" : null);
   const { data: team } = useGet(canWrite ? "/team" : null);
@@ -166,7 +166,8 @@ export function CampaignDetail() {
   const [assign, setAssign] = useState({ agency_id: "", promised_posts: 3 });
   const [src, setSrc] = useState(emptySource);
   const [files, setFiles] = useState([]);
-  if (!data) return <p data-testid="campaign-loading" className="p-8 text-sm text-slate-500">Loading…</p>;
+  if (error) return <NotFound testid="campaign-not-found" message="This campaign does not exist, or it is not assigned to you." />;
+  if (isLoading || !data) return <Loader testid="campaign-loading" />;
   const c = data.campaign;
   const tz = c.timezone;
   const chat = params.get("chat") || data.assignments[0]?.agency_id;

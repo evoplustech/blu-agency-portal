@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpoq2ctsurc738s3f90",
+ "submitted_at": "2026-12-29T10:36:52Z",
+ "findings": [
+  {
+   "title": "Approved LinkedIn account is missing from Creator accounts",
+   "severity": "HIGH",
+   "screen": "Creator accounts (/accounts)",
+   "steps": "Open Creator accounts while signed in as the coordinator; inspect the account table and platform/status values.",
+   "observed": "No approved LinkedIn account exists in the coordinator's visible Creator accounts list, so the required account selection cannot be performed.",
+   "expected": "Flow F requires selecting the correct approved LinkedIn account for the promised-post slot.",
+   "evidence": "On /accounts, Creator accounts table shows only Private channel, X, and no LinkedIn rows. Visible approved accounts are 'Flow E creator @flowecreator X — Approved' and 'Flow D creator @flowdcreator X — Approved'; the account list has no approved LinkedIn account to choose."
+  }
+ ],
+ "coverage": "Checked Creator accounts without editing. The full visible account table and platform/status controls were inspected for an approved LinkedIn account."
+}

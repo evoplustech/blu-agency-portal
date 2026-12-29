@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpoq2ctsurc738s3f90",
+ "submitted_at": "2026-12-29T10:36:34Z",
+ "findings": [
+  {
+   "title": "Awaiting-submission slot has no approved publishing account available",
+   "severity": "HIGH",
+   "screen": "Campaign slot detail and Submit the exact post dialog for BB-7C79-S01",
+   "steps": "Open Briefs \u003e BB-7C79 Flow B UI benchmark 2026 \u003e BB-7C79-S01 \u003e Submit draft; inspect the Publishing account field.",
+   "observed": "The accessible Flow B slot has no attached account and the draft form provides no account option, so the required draft submission flow cannot be completed for this slot.",
+   "expected": "The Awaiting submission slot should have the approved LinkedIn account available so the coordinator can select the correct account and submit the draft without changing unrelated records.",
+   "evidence": "On /slots/56803264-9784-4991-a706-dfbc23653c47, visible text says 'Publishing account — No account is attached yet.' In Submit the exact post dialog, the Publishing account select is disabled/has only 'Select an account' and its accessible label says 'No account yet — propose one under Creator accounts first.'"
+  }
+ ],
+ "coverage": "Flow F prerequisite check on accessible campaign BB-7C79 / slot BB-7C79-S01. Campaign and slot actions were reachable, but the required approved LinkedIn account prerequisite was checked and absent."
+}

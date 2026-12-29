@@ -6,6 +6,7 @@ import { Page, Card, Empty, StatusBadge, Mono, Table, td } from "@/components/bi
 const GROUPS = [
   ["awaiting_submission", "Drafts to write"],
   ["changes_requested", "Changes requested by BluBridge"],
+  ["in_review", "With BluBridge for review"],
   ["approved", "Approved — publish and report"],
   ["issue_raised", "Issues to resolve"],
   ["published_awaiting_verification", "Waiting for BluBridge verification"],

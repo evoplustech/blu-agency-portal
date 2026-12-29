@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpoq2ctsurc738s3fag",
+ "submitted_at": "2026-12-29T10:37:07Z",
+ "findings": [
+  {
+   "title": "Conversation message sends without a save confirmation",
+   "severity": "LOW",
+   "screen": "Campaign detail / Private conversation",
+   "steps": "1. Open Flow G campaign. 2. Enter Flow G coordination note in Write a message. 3. Click send. 4. Observe the conversation area and notifications.",
+   "observed": "Message persisted in the current view, but there was no visible confirmation of successful save.",
+   "expected": "A successful conversation message save should show a clear confirmation.",
+   "evidence": "After clicking the unlabeled send button, the message appeared under Private conversation as \"Flow G coordination note\" with timestamp, but no success toast/banner or other save confirmation appeared."
+  }
+ ],
+ "coverage": "Private conversation: sent the required harmless message successfully; recording absent save confirmation, then will reload to verify persistence."
+}

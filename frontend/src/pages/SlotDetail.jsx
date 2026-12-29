@@ -3,7 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { CheckCircle2, MessageSquareWarning, Upload, BadgeCheck, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useGet, useApi, useAct, useMe, fmt, isoToLocal, zonedToIso, tzLabel } from "@/lib/api";
-import { Page, Card, Field, Sel, inputCls, Empty, StatusBadge, Mono, Flag, FilePicker, FileLinks, Modal } from "@/components/bits";
+import { Page, Card, Field, Sel, inputCls, Empty, StatusBadge, Mono, Flag, FilePicker, FileLinks, Modal, Loader, NotFound } from "@/components/bits";
 import Conversation from "@/components/Conversation";
 
 const PART_SEP = "\n---\n";
@@ -52,7 +52,7 @@ export default function SlotDetail() {
   const me = useMe();
   const api = useApi();
   const act = useAct();
-  const { data } = useGet(`/slots/${id}`);
+  const { data, error, isLoading } = useGet(`/slots/${id}`);
   const { data: accounts } = useGet(data?.slot ? `/accounts?campaign_id=${data.slot.campaign_id}` : null);
   const { data: campaignData } = useGet(data?.slot ? `/campaigns/${data.slot.campaign_id}` : null);
   const [draft, setDraft] = useState({ account_id: "", source_update_id: "", destination: "", format: "post", text: "", links: "", disclosure: "", scheduled_at: "" });
@@ -84,7 +84,8 @@ export default function SlotDetail() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [compose, data]);
 
-  if (!data) return <p data-testid="slot-loading" className="p-8 text-sm text-slate-500">Loading…</p>;
+  if (error) return <NotFound testid="slot-not-found" message="This post does not exist, or it is not assigned to you." />;
+  if (isLoading || !data) return <Loader testid="slot-loading" />;
   const canSubmit = me.permissions.includes("draft:submit");
   const canDecide = me.permissions.includes("draft:decide");
   const canReport = me.permissions.includes("publication:report");
@@ -127,7 +128,7 @@ export default function SlotDetail() {
       sub="Account approval and content approval are recorded separately; both must match the current version before publishing."
       actions={
         <>
-          {canSubmit && ["awaiting_submission", "in_review", "changes_requested", "approved", "issue_raised"].includes(slot.status) &&
+          {canSubmit && ["awaiting_submission", "changes_requested", "approved", "issue_raised"].includes(slot.status) &&
             <Button data-testid="draft-compose-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" onClick={() => setCompose(true)}>{current ? "Submit new version" : "Submit draft"}</Button>}
           {canDecide && slot.status === "in_review" && current &&
             <Button data-testid="draft-decide-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" onClick={() => setDecision({ open: true, draft_id: current.id, version: current.version, decision: "approve", reason: "", approve_account: data.account?.status !== "approved" })}><ShieldCheck className="mr-1.5 h-4 w-4" />Review content</Button>}
@@ -222,12 +223,12 @@ export default function SlotDetail() {
             <Field label="Destination" hint="Feed, subreddit, newsletter issue, community."><input data-testid="draft-destination-input" className={inputCls} value={draft.destination} onChange={(e) => setDraft({ ...draft, destination: e.target.value })} /></Field>
             <Field label="Format"><Sel testid="draft-format-select" value={draft.format} onChange={(v) => setDraft({ ...draft, format: v })} options={["post", "thread", "article", "video", "newsletter"]} /></Field>
           </div>
-          <Field label="Exact copy" hint={`Separate thread parts with a line containing ---`}><textarea data-testid="draft-text-input" rows={8} className={inputCls} value={draft.text} onChange={(e) => setDraft({ ...draft, text: e.target.value })} /></Field>
+          <Field label="Exact copy" hint={`Separate thread parts with a line containing ---. Leave empty if you are only sharing the link.`}><textarea data-testid="draft-text-input" rows={8} className={inputCls} value={draft.text} onChange={(e) => setDraft({ ...draft, text: e.target.value })} /></Field>
           <Field label="Links" hint="One per line."><textarea data-testid="draft-links-input" rows={2} className={inputCls} value={draft.links} onChange={(e) => setDraft({ ...draft, links: e.target.value })} /></Field>
           <Field label="Attachments"><FilePicker testid="draft-file" campaignId={slot.campaign_id} value={dFiles} onChange={setDFiles} /></Field>
           <Field label="Disclosure wording"><input data-testid="draft-disclosure-input" className={inputCls} value={draft.disclosure} onChange={(e) => setDraft({ ...draft, disclosure: e.target.value })} /></Field>
           <Field label={`Planned publication time (${tzLabel(tz)})`}><input data-testid="draft-schedule-input" type="datetime-local" className={inputCls} value={draft.scheduled_at} onChange={(e) => setDraft({ ...draft, scheduled_at: e.target.value })} /></Field>
-          <Button data-testid="draft-submit-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" disabled={!draft.account_id || !draft.text.trim() || !draft.disclosure.trim()} onClick={submitDraft}>Submit for approval</Button>
+          <Button data-testid="draft-submit-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" disabled={!draft.account_id || (!draft.text.trim() && !draft.links.trim()) || !draft.disclosure.trim()} onClick={submitDraft}>Submit for approval</Button>
         </div>
       </Modal>
 

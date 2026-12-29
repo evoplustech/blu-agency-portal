@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpoq2ctsurc738s3fag",
+ "submitted_at": "2026-12-29T10:36:59Z",
+ "findings": [
+  {
+   "title": "Research release has no success confirmation or visible released state",
+   "severity": "MEDIUM",
+   "screen": "Campaign detail / New research or model update dialog",
+   "steps": "1. Open Flow G campaign. 2. Click Research update. 3. Enter Flow G research, Flow G approved wording and Flow G private owner note. 4. Leave Release to assigned agencies now checked. 5. Click Save update. 6. Observe the campaign and dialog.",
+   "observed": "The update appeared in the page, but the save/release completion was not confirmed and no released-state label was visible.",
+   "expected": "Saving/releasing the update should show a clear success confirmation and a visible released state so the owner can verify it was released to assigned agencies.",
+   "evidence": "After clicking [1743] button \"Save update\", campaign text showed \"U1.V1 Flow G research Flow G approved wording private working notes (BluBridge only): Flow G private owner note\", but no success toast/banner appeared. The New research or model update dialog remained open, was reset empty, and still showed the release checkbox checked; there was no visible Released/Released to assigned agencies status."
+  }
+ ],
+ "coverage": "Research update creation/release: entered title, approved wording and private note with Release to assigned agencies now checked; update appeared on campaign. Recording missing confirmation/release-state indication before continuing."
+}

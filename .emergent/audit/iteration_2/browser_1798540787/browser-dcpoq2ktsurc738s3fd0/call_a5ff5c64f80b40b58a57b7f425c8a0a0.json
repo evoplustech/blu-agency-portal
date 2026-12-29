@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpoq2ktsurc738s3fd0",
+ "submitted_at": "2026-12-29T10:39:32Z",
+ "findings": [
+  {
+   "title": "Assigned reviewer cannot see Flow H approval",
+   "severity": "CRITICAL",
+   "screen": "/approvals",
+   "steps": "1. Create Flow H campaign and submit v1 as coordinator. 2. Sign in as bbreviewer. 3. Open Approvals. 4. Check campaign filter and in-review list. 5. As owner, edit Flow H and select bbreviewer+clerk_test in Reviewers with access, save, then reload reviewer Approvals. 6. Recheck campaign filter/list.",
+   "observed": "bbreviewer cannot see the Flow H campaign or its in-review content, blocking the required review workflow.",
+   "expected": "The assigned reviewer should be able to find the Flow H BB-8CD3-S01 v1 submission on Approvals and request edits.",
+   "evidence": "Reviewer dashboard showed 0 Drafts in review and Approvals filter \"All campaigns\" offered only \"Checkpoint 42 benchmark story\". After owner edited Flow H campaign and selected bbreviewer+clerk_test under Reviewers with access, saved \"Campaign updated\", and reloaded reviewer Approvals, the campaign filter still offered only Checkpoint 42 and page showed \"Nothing here right now.\" A GET 403 for /api/audit?limit=8 also appeared on the reviewer Approvals screen."
+  }
+ ],
+ "coverage": "Reviewer access and Approvals screen after owner created Flow H, released source, coordinator proposed account and submitted v1; sign-in as bbreviewer verified."
+}

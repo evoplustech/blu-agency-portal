@@ -53,7 +53,7 @@ export function useApi() {
 
 export function useGet(url, opts = {}) {
   const api = useApi();
-  return useQuery({ queryKey: [url], queryFn: () => api.get(url), enabled: !!url, staleTime: 0, ...opts });
+  return useQuery({ queryKey: [url], queryFn: () => api.get(url), enabled: !!url, staleTime: 0, retry: false, ...opts });
 }
 
 // Runs a change, toasts the outcome and refreshes every list so counts never go stale.

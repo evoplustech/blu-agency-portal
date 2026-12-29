@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpoq2stsurc738s3ff0",
+ "submitted_at": "2026-12-29T10:36:11Z",
+ "findings": [
+  {
+   "title": "Marketing copy is missing on the mobile sign-in screen",
+   "severity": "MEDIUM",
+   "screen": "/sign-in at 390px",
+   "steps": "1. Open /sign-in at 1440px and observe the marketing copy. 2. Set viewport to 390x844 and reload. 3. Observe the rendered sign-in page.",
+   "observed": "The marketing headline and supporting copy are hidden/omitted on the 390px sign-in screen.",
+   "expected": "The pre-sign-in page should show the specified BluBridge marketing/login content on mobile as well as desktop, with readable controls and no clipping.",
+   "evidence": "At 390px viewport, visible text from ui.text() starts with 'welcome to blubridge...' and screenshot shows only the logo and sign-in card; the required marketing copy 'Manage your campaigns in one place.' and 'Review accounts, approve content, and track published posts from a single dashboard.' is absent."
+  }
+ ],
+ "coverage": "Pre-sign-in inspection completed at 1440px and 390px."
+}

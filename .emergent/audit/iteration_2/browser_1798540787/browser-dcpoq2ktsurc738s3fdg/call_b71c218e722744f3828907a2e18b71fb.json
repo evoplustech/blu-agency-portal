@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpoq2ktsurc738s3fdg",
+ "submitted_at": "2026-12-29T10:37:26Z",
+ "findings": [
+  {
+   "title": "Invalid slot URL hangs on Loading",
+   "severity": "MEDIUM",
+   "screen": "Direct /slots/not-a-real-slot",
+   "steps": "1. While signed in as coordinator, navigate to /slots/not-a-real-slot. 2. Wait for the page to settle. 3. Observe the page and failed request.",
+   "observed": "The page stays on a Loading… state after the 404, with no user-facing error or navigation.",
+   "expected": "An invalid slot URL should resolve to a graceful not-found state or safe redirect and must not hang.",
+   "evidence": "At /slots/not-a-real-slot after 800ms, visible page remained \"Loading…\"; browser reported [failed requests] GET /api/slots/not-a-real-slot 404."
+  }
+ ],
+ "coverage": "Retested invalid slot URL after waiting for the request/result."
+}

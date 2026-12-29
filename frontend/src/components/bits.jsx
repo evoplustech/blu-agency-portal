@@ -86,6 +86,17 @@ export const Field = ({ label: l, hint, children, className = "" }) => (
   </label>
 );
 
+export const Loader = ({ testid = "page-loading" }) => (
+  <p data-testid={testid} className="p-8 text-sm text-slate-500">Loading…</p>
+);
+
+export const NotFound = ({ testid = "page-not-found", message = "This record does not exist, or you do not have access to it." }) => (
+  <div data-testid={testid} className="p-8">
+    <p className="text-base font-semibold text-[#0F1D3D]">Not available</p>
+    <p className="mt-1 text-sm text-slate-600">{message}</p>
+  </div>
+);
+
 export const inputCls = "w-full rounded-md border border-[#CFC8B9] bg-[#FFFDF7] px-3 py-2 text-sm text-slate-900 outline-none transition-colors focus:border-[#0B1B3C] focus:ring-1 focus:ring-[#0B1B3C]";
 
 export const Sel = ({ value, onChange, options, placeholder, testid, className = "" }) => (

@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpoq2ctsurc738s3fag",
+ "submitted_at": "2026-12-29T10:36:33Z",
+ "findings": [
+  {
+   "title": "Campaign save provides no confirmation and leaves the create dialog open",
+   "severity": "MEDIUM",
+   "screen": "Campaigns / New campaign dialog",
+   "steps": "1. Open Campaigns. 2. Click New campaign. 3. Enter Flow G campaign October, channels, dates, Northlight Media and 2 posts. 4. Click Save campaign. 5. Observe list and dialog.",
+   "observed": "The campaign was created, but no success confirmation was shown and the New campaign dialog stayed open.",
+   "expected": "A successful campaign save should show a clear confirmation and complete/close the create flow.",
+   "evidence": "After clicking [953] button \"Save campaign\", the list immediately showed \"bb-4c4e Active Flow G campaign October ... 0 / 2 verified ... Publish by 30 Oct 2027, 6:00 pm IST\", but the modal remained open and visible text contained no success toast, banner, or confirmation message."
+  }
+ ],
+ "coverage": "Flow G campaign creation: filled all requested fields and saved; campaign appeared in list. Proceeding to detail flow after recording missing save confirmation."
+}

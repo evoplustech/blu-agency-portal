@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpoq2ktsurc738s3fdg",
+ "submitted_at": "2026-12-29T10:37:20Z",
+ "findings": [
+  {
+   "title": "Invalid campaign URL displays a real campaign's data",
+   "severity": "HIGH",
+   "screen": "Direct /campaigns/not-a-real-campaign",
+   "steps": "1. While signed in as coordinator, navigate to https://blu-agency-portal--5e77ur81.preview.emergentagent.com/campaigns/not-a-real-campaign. 2. Observe the rendered heading and campaign details.",
+   "observed": "The invalid campaign URL rendered Flow B UI benchmark 2026 content, including real campaign metadata, instead of a not-found state.",
+   "expected": "An invalid campaign URL should respond gracefully without showing another real campaign's data (e.g. a clear not-found state or safe redirect).",
+   "evidence": "Navigated directly to /campaigns/not-a-real-campaign. Visible page showed real campaign data: heading \"BB-7C79\", \"Flow B UI benchmark 2026\", AI builders in India, brief deadlines, and \"Private conversation\". Browser also showed [failed requests] GET /api/slots/not-a-real-slot 404 from the preceding invalid-slot check."
+  }
+ ],
+ "coverage": "Tested direct invalid campaign navigation as coordinator."
+}

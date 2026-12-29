@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpoq2ktsurc738s3fd0",
+ "submitted_at": "2026-12-29T10:37:53Z",
+ "findings": [
+  {
+   "title": "Flow H campaign detail shows unrelated Flow B heading",
+   "severity": "HIGH",
+   "screen": "/campaigns/7f3adfa3-eea8-43bd-854f-55fee523bd41",
+   "steps": "1. Sign in as coordinator. 2. Open Briefs. 3. Click BB-8CD3 Active Flow H lifecycle October. 4. Read the campaign heading and promised-post section.",
+   "observed": "The campaign detail displays the unrelated Flow B campaign identifier/title in its heading, which is confusing and could lead users to act on the wrong campaign.",
+   "expected": "Opening the Flow H brief should consistently identify it as BB-8CD3 / Flow H lifecycle October throughout the page.",
+   "evidence": "After clicking [3316] link \"BB-8CD3 Active Flow H lifecycle October\", URL was /campaigns/7f3adfa3-eea8-43bd-854f-55fee523bd41 and slot was BB-8CD3-S01, but visible page header/state showed \"BB-7C79\" and \"Flow B UI benchmark 2026\" while the same page showed Flow H source, Flow H slot, and Flow H dates."
+  }
+ ],
+ "coverage": "Flow H coordinator campaign detail after opening the Flow H brief; testing creation, release, and coordinator access."
+}

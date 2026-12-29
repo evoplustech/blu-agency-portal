@@ -20,58 +20,66 @@ Standing rules from the user:
 - Files: Emergent Object Storage, every download permission-checked server-side.
 - First owner: `ADMIN_EMAIL` in `backend/.env` (vijayank@evoplus.in), not hardcoded in code.
 - Default timezone IST (Asia/Kolkata); all stored times are UTC.
+- Brand look: navy #04123A, sand #E8E4DC, ivory #FFFDF7 surfaces, 'DM Sans' globally, official BluBridge SVG logo.
 
 ## Architecture
 - Backend `/app/backend`: `server.py` (identity, invitations, campaigns, sources, files, messages, alerts, audit),
   `workflow.py` (accounts, slots, drafts, decisions, publications, dashboard), `core.py` (db, principal, PERMS,
-  scope/isolation, audit, notify, outbox), `clerk_auth.py`, `storage.py`, `emailer.py`, `email_guard.py`.
-- Roles / permissions: owner (everything), reviewer (read + decide on assigned campaigns), coordinator (agency: propose
-  accounts, submit drafts, report publications). Every query is filtered by `scope()`; coordinators are pinned to
-  their own `agency_id` and assigned campaigns.
-- Frontend `/app/frontend/src`: `App.js` (routes, invite accept), `components/Shell.jsx`, `components/bits.jsx`,
-  `components/Conversation.jsx`, pages `Dashboard`, `Agencies`, `Campaigns` (+ CampaignDetail), `Accounts`,
-  `SlotsPage` (Approvals + Publications), `SlotDetail`, `Workspace`, `Settings`.
+  scope/isolation, get_one, audit, notify, outbox), `clerk_auth.py`, `storage.py`, `emailer.py`, `email_guard.py`.
+- Roles: owner (everything), reviewer (read + decide on assigned campaigns), coordinator (agency: propose accounts,
+  submit drafts, report publications). Every query is filtered by `scope()`.
+- Frontend `/app/frontend/src`: `App.js` (routes, login page, invite accept), `components/Shell.jsx`, `bits.jsx`,
+  `Conversation.jsx`, pages `Dashboard`, `Agencies`, `Campaigns` (+ CampaignDetail), `Accounts`, `SlotsPage`
+  (Approvals + Publications), `SlotDetail`, `Workspace`, `Settings`.
 - Collections: users, orgs, invitations, campaigns, assignments, slots, source_updates, accounts, drafts,
   publications, messages, alerts, audit, files.
 - Slot statuses: awaiting_submission, in_review, changes_requested, approved,
   published_awaiting_verification, issue_raised, verified.
 
-## Implemented (29 Dec 2026) — phase 1, core approval loop
-- Clerk sign-in, invitation-only access, agency and reviewer invitations (email or private link, expiry, revoke).
-- Campaigns with channel mix (including custom channels), IST deadlines, release window, proof requirements,
-  reviewer assignment, agency assignment creating promised-post slots.
-- Research/model updates with approved wording, model/run/checkpoint, metric/value/units, baseline, test conditions,
-  hardware, reference link, chart attachments, earliest publication time, private notes (never sent to agencies),
-  release to agencies.
-- Creator accounts: proposal, authority declaration, private channels with agreed proof, duplicate detection within a
-  campaign and a brand-only cross-agency repeat flag, brand decisions (approve / request replacement / reject),
-  identity changes bumping identity_version and returning the account and affected drafts to review.
-- Drafts: exact copy with thread parts, links, attachments, disclosure, planned time, bound to one account snapshot
-  and one source version; versioning with full history; content decisions bound to the exact version.
-- Publishing instructions release only when account and content approvals are both current.
-- Publication evidence (live URL or private evidence files), duplicate-link and out-of-window flags, manual
-  verification / more-proof / issue with reviewer flags. Verified counted once per slot.
-- Private conversation per campaign/agency and per slot, in-app alerts and emailed alerts, full audit trail.
-- Dashboard tiles that all open their filtered lists; responsive down to 390px.
+## Implemented
+### 29 Dec 2026 — phase 1, core approval loop
+- Clerk sign-in, invitation-only access, agency and reviewer invitations (link/email, expiry, revoke).
+- Campaigns with channel mix and custom channels, IST deadlines, release window, proof requirements,
+  reviewer and agency assignment creating promised-post slots.
+- Research/model updates with approved wording, model/run/checkpoint, metric/value/units, baseline, conditions,
+  hardware, reference link, chart attachments, earliest publication time, private notes, release to agencies.
+- Creator accounts with authority declaration, private channels, duplicate detection, brand decisions and
+  identity-version reapproval.
+- Drafts bound to one account snapshot and one source version, versioning with history, content decisions.
+- Publishing instructions released only when account and content approvals are both current.
+- Publication evidence with duplicate-link and out-of-window flags; manual verification only.
+- Private conversations, in-app + email alerts, full audit trail, dashboard tiles that open filtered lists.
 
-### Tests run
-- `/app/tests/e2e_core_loop.py` — full backend loop with three Clerk test users: all PASS
-  (invite → accept → campaign → source release → account → draft v1 edits → v2 approve + account approve →
-  publish → verify, plus duplicate_link / out_of_window flags, identity-change reapproval, and role 403s).
-- Frontend review by the testing agent (iteration_1) + browser smoke of dashboard, approvals, slot detail,
-  campaign form and mobile width.
+### 29 Dec 2026 — branding
+- Login page rebuilt (navy panel, logo, network illustration, ivory card), DM Sans globally, brand palette
+  applied across sidebar, pages, tables, chips and buttons; full-width page layout.
+
+### 29 Dec 2026 — bug fixes from review iterations 1 and 2
+- Research update is now OPTIONAL on a draft (a campaign without one previously blocked all submission).
+- Explicit per-row actions: "Submit draft" / "Revise draft" / "Report publication" on campaign detail and workspace.
+- Draft may be submitted with the link only (no copy), or copy only.
+- Agency workspace now shows an "With BluBridge for review" group, so submitted posts stay visible.
+- A second draft can no longer replace a version already in review (409 + button hidden).
+- `get_one()` no longer lets a scoped id filter override the requested id — a wrong or unauthorised
+  campaign/slot URL returned another record; it now 404s and the UI shows "Not available".
+- Approval dialog bound to the version opened; react-query cache cleared when the signed-in user changes.
+
+### Tests
+- `/app/tests/e2e_core_loop.py` — full backend loop with three Clerk test users: PASS.
+- testing_agent iterations 1 and 2 (`/app/.emergent/testing/reports/iteration_*/run-report.json`).
 
 ## Backlog
-P0 (phase 2, agreed with the user)
+P0 (phase 2, agreed)
 - CSV templates, import preview with row-level errors and duplicate checks (accounts, drafts, evidence).
-- Permission-controlled CSV export of publications/reporting fields.
+- Permission-controlled CSV export of publication/reporting fields.
 - Benchmark correction workflow: supersede a source version, pause affected slots, require reconfirmation.
-- Owner management and ownership transfer in Settings (invite owner, email verification + acceptance,
-  always at least one active owner).
-- Campaign closure and removing a promised post from scope (recorded, not silent).
-P1
-- Post performance metrics on publications; search by creator/handle; niche filter; bulk decisions on approvals.
-- Publication request-more-proof shown as its own workspace group; overdue for reported/issue slots.
-- Restrict `GET /api/agencies` for reviewers to their assigned campaigns; tighten credentialed CORS origins.
+- Owner management and ownership transfer in Settings (invite owner, verification + acceptance, one owner minimum).
+- Campaign closure and removing a promised post from scope.
+P1 (from review, not yet done)
+- Bind a slot to its approved account so a draft cannot be submitted against a pending/unrelated account.
+- Keep an unresolved published issue when a corrected draft is submitted; block verifying a duplicate live link.
+- Reviewer-visible publish-deadline flag; keep video query params in the duplicate-link key.
+- Allow coordinators to attach a released research chart; custom channel names that start with a built-in platform.
+- Toast + close for campaign create/edit, research release and conversation send.
 P2
-- Second brand workspace, richer audit diffs (old → new values), invitation email delivery status for owners.
+- Second brand workspace, richer audit diffs, invitation delivery status.

@@ -149,7 +149,11 @@ async def scope(p: dict, field: str = "campaign_id") -> dict:
 
 
 async def get_one(coll: str, _id: str, flt: dict) -> dict:
-    doc = await db[coll].find_one({"id": _id, **flt}, {"_id": 0})
+    # The filter may itself carry an "id" restriction (scoped campaign ids): keep both.
+    q = {**flt, "id": _id}
+    if isinstance(flt.get("id"), dict):
+        q = {k: v for k, v in flt.items() if k != "id"} | {"$and": [{"id": _id}, {"id": flt["id"]}]}
+    doc = await db[coll].find_one(q, {"_id": 0})
     if not doc:
         raise HTTPException(404, "Not found")
     return doc

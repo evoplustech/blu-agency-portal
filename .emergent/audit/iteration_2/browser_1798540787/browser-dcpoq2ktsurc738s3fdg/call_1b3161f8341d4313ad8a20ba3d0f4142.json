@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpoq2ktsurc738s3fdg",
+ "submitted_at": "2026-12-29T10:37:01Z",
+ "findings": [
+  {
+   "title": "Checkpoint 42 campaign link opens the wrong campaign",
+   "severity": "HIGH",
+   "screen": "Briefs list and campaign detail",
+   "steps": "1. Sign in as coordinator. 2. Open Briefs. 3. Click the row/link labeled \"BB-198B Active Checkpoint 42 benchmark story\". 4. Observe the campaign detail heading.",
+   "observed": "The Checkpoint 42 list entry opens Flow B UI benchmark 2026 (BB-7C79), showing different campaign data and promised posts.",
+   "expected": "Opening the assigned \"Checkpoint 42 benchmark story\" should display that campaign and its released research, not a different campaign.",
+   "evidence": "On /campaigns, clicked link labeled \"BB-198B Active Checkpoint 42 benchmark story\"; browser navigated to /campaigns/eb1a7cdd-8bf7-4aad-8da0-4154c51bb1d2, whose visible heading is \"BB-7C79\" / \"Flow B UI benchmark 2026\" and research is \"Checkpoint 42 throughput\"."
+  }
+ ],
+ "coverage": "Tested assigned campaign navigation from Briefs list after creating/editing the new account."
+}

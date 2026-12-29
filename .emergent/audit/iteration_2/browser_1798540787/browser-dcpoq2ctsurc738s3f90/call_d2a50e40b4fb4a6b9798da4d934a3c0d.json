@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpoq2ctsurc738s3f90",
+ "submitted_at": "2026-12-29T10:37:29Z",
+ "findings": [
+  {
+   "title": "Test Campaign Awaiting submission slot has no attached approved LinkedIn account",
+   "severity": "HIGH",
+   "screen": "Test Campaign slot detail as owner (/slots/c809e99e-038a-4a9e-8132-2ac778bbbe4e)",
+   "steps": "Sign in as owner; open Approvals; select campaign filter Test Campaign; select the BB-EB69-S01 Open row; inspect Publishing account and Source used.",
+   "observed": "Test Campaign exists only in the owner-side approvals filter (not coordinator Briefs/workspace), and its sole Awaiting submission slot has no publishing account attached, so the required submission cannot proceed.",
+   "expected": "The requested Test Campaign slot should have the approved LinkedIn account attached and available for the coordinator's submission flow; it should also be accessible to the test coordinator if that is the task's target.",
+   "evidence": "As bbowner on /slots/c809e99e-038a-4a9e-8132-2ac778bbbe4e, the page visibly says 'TEST CAMPAIGN', 'BB-EB69-S01 Awaiting submission', 'Publishing account — No account is attached yet', and 'Source used — No research update linked yet.'"
+  }
+ ],
+ "coverage": "Owner-side prerequisite verification for Test Campaign. After coordinator could not see Test Campaign, owner Approvals filter exposed it and its Awaiting submission slot was opened read-only; no records were modified."
+}

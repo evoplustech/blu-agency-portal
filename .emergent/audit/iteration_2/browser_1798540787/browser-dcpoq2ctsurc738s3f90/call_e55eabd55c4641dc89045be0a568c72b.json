@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpoq2ctsurc738s3f90",
+ "submitted_at": "2026-12-29T10:36:43Z",
+ "findings": [
+  {
+   "title": "Test Campaign is missing and visible submission alternatives lack approved accounts",
+   "severity": "HIGH",
+   "screen": "Briefs (/campaigns) and Agency workspace (/workspace)",
+   "steps": "Open Briefs and inspect all campaign cards; open Agency workspace and inspect the Awaiting submission table and Account column.",
+   "observed": "Test Campaign is missing from the Briefs list, and the visible Awaiting submission alternatives do not display an approved account, preventing selection of the required account.",
+   "expected": "The requested Test Campaign should be available in Briefs, or an alternative accessible campaign should have an Awaiting submission row with an approved account and no research updates.",
+   "evidence": "On /campaigns, the visible campaign cards are 'Flow B UI benchmark 2026', 'Flow E publication isolated', 'Flow D review isolated', 'Flow C coordinator isolated', and 'Checkpoint 42 benchmark story'; no 'Test Campaign' is present. On /workspace, the Awaiting submission table lists BB-7C79, BB-4C4E, and BB-1020, but the Account column is blank for those rows."
+  }
+ ],
+ "coverage": "Checked Briefs list and Agency workspace for the requested Test Campaign and alternatives. Briefs list contains BB-7C79, BB-1E88, BB-3B3D, BB-1020, BB-198B; no campaign named Test Campaign. Workspace Awaiting submission rows show Flow B, Flow G, and Flow C, with no account values shown for those candidates."
+}

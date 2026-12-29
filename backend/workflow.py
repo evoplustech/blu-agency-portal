@@ -8,7 +8,7 @@ from core import (agency_side, audit, brand_side, db, get_one, need, new_id, not
 
 router = APIRouter(prefix="/api")
 IDENTITY = ("platform", "handle", "profile_url", "identifier")
-OPEN_FOR_DRAFT = ("awaiting_submission", "in_review", "changes_requested", "approved", "issue_raised")
+OPEN_FOR_DRAFT = ("awaiting_submission", "changes_requested", "approved", "issue_raised")
 
 
 def dup_key(platform: str, handle: str, identifier: str) -> str:
@@ -268,7 +268,7 @@ class DraftIn(BaseModel):
     source_update_id: Optional[str] = None
     destination: str = ""
     format: str = "post"
-    parts: list[str] = Field(min_length=1)
+    parts: list[str] = []
     links: list[str] = []
     attachment_ids: list[str] = []
     disclosure: str = Field(min_length=1)
@@ -279,7 +279,7 @@ class DraftIn(BaseModel):
 async def submit_draft(sid: str, body: DraftIn, p: dict = Depends(need("draft:submit"))):
     s = await get_one("slots", sid, await scope(p))
     if not s["in_scope"] or s["status"] not in OPEN_FOR_DRAFT:
-        raise HTTPException(409, "This slot is not open for a new draft")
+        raise HTTPException(409, "This slot is not open for a new draft. A version is already in review." if s["status"] == "in_review" else "This slot is not open for a new draft")
     acc = await get_one("accounts", body.account_id, {"campaign_id": s["campaign_id"], "agency_id": p["org_id"]})
     if acc["status"] in ("rejected", "replacement_requested"):
         raise HTTPException(409, "This account was not accepted. Propose a replacement account first.")
@@ -289,8 +289,9 @@ async def submit_draft(sid: str, body: DraftIn, p: dict = Depends(need("draft:su
         if src["superseded"]:
             raise HTTPException(409, "This source version was corrected. Use the current version.")
     parts = [x.strip() for x in body.parts if x.strip()]
-    if not parts:
-        raise HTTPException(422, "The draft is empty")
+    links = [x.strip() for x in body.links if x.strip()]
+    if not parts and not links:
+        raise HTTPException(422, "Add the exact copy, or at least the link you will publish")
     ok = await db.files.count_documents({"id": {"$in": body.attachment_ids}, "agency_id": p["org_id"], "campaign_id": s["campaign_id"]})
     if ok != len(set(body.attachment_ids)):
         raise HTTPException(422, "Unknown attachment")
@@ -299,7 +300,7 @@ async def submit_draft(sid: str, body: DraftIn, p: dict = Depends(need("draft:su
     d = {"id": new_id(), "slot_id": sid, "slot_code": s["code"], "brand_id": p["brand_id"], "campaign_id": s["campaign_id"],
          "agency_id": p["org_id"], "version": version, "account_id": acc["id"], "account_identity_version": acc["identity_version"],
          "account_snapshot": snapshot(acc), "platform": acc["platform"], "destination": body.destination.strip(),
-         "format": body.format, "parts": parts, "links": [x.strip() for x in body.links if x.strip()],
+         "format": body.format, "parts": parts, "links": links,
          "attachment_ids": body.attachment_ids, "disclosure": body.disclosure.strip(),
          "scheduled_at": to_utc(body.scheduled_at, "scheduled_at"), "source_update_id": src["id"] if src else None,
          "source_label": f'U{src["seq"]}.v{src["version"]}' if src else "No research update", "status": "in_review", "decision": None, "history": [],
