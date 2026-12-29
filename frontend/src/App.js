@@ -140,7 +140,12 @@ function NoAccess({ me, refetch }) {
     setBusy(true);
     setError("");
     try {
-      await api.post("/invitations/accept", { token });
+      try {
+        await api.post("/invitations/accept", { token });
+      } catch (first) {
+        // Ownership invitations are accepted on their own route.
+        await api.post("/ownership/accept", { token });
+      }
       localStorage.removeItem(INVITE_KEY);
       await refetch();
     } catch (e) {

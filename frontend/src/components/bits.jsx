@@ -49,7 +49,7 @@ export const Mono = ({ children, className = "" }) => (
 );
 
 export const Page = ({ eyebrow, title, sub, actions, children, testid }) => (
-  <div data-testid={testid} className="w-full px-4 py-8 sm:px-8 sm:py-10">
+  <div data-testid={testid} className="w-full max-w-full overflow-x-hidden px-4 py-8 sm:px-8 sm:py-10">
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
         {eyebrow && <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#13306B]">{eyebrow}</p>}
@@ -63,7 +63,7 @@ export const Page = ({ eyebrow, title, sub, actions, children, testid }) => (
 );
 
 export const Card = ({ title, right, children, className = "", testid }) => (
-  <section data-testid={testid} className={`rounded-lg border border-[#DED8CC] bg-[#FFFDF7] ${className}`}>
+  <section data-testid={testid} className={`min-w-0 rounded-lg border border-[#DED8CC] bg-[#FFFDF7] ${className}`}>
     {(title || right) && (
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E1D6] px-5 py-3">
         <h3 className="text-sm font-semibold text-slate-900">{title}</h3>

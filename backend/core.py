@@ -70,6 +70,10 @@ def sha(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
+def clerk_profile(user_id: str) -> dict:
+    return _clerk_profile(user_id)
+
+
 def _clerk_profile(user_id: str) -> dict:
     r = requests.get(f"https://api.clerk.com/v1/users/{user_id}", timeout=10,
                      headers={"Authorization": f"Bearer {os.environ['CLERK_SECRET_KEY']}", "User-Agent": "emergent-app"})
@@ -82,6 +86,39 @@ def _clerk_profile(user_id: str) -> dict:
     email = primary if primary in verified else (verified[0] if verified else None)
     name = " ".join(x for x in [u.get("first_name"), u.get("last_name")] if x) or (email or "User").split("@")[0]
     return {"email": email, "verified": verified, "name": name}
+
+
+def _clerk_headers() -> dict:
+    return {"Authorization": f"Bearer {os.environ['CLERK_SECRET_KEY']}", "User-Agent": "emergent-app"}
+
+
+def clerk_has_password(user_id: str) -> bool:
+    r = requests.get(f"https://api.clerk.com/v1/users/{user_id}", timeout=10, headers=_clerk_headers())
+    r.raise_for_status()
+    return bool(r.json().get("password_enabled"))
+
+
+def clerk_verify_password(user_id: str, password: str) -> bool:
+    r = requests.post(f"https://api.clerk.com/v1/users/{user_id}/verify_password", timeout=10,
+                      headers=_clerk_headers(), json={"password": password})
+    if r.status_code in (400, 401, 404, 422):
+        return False
+    r.raise_for_status()
+    return True
+
+
+def clerk_revoke_sessions(user_id: str) -> int:
+    """Sign a user out everywhere, so no older session keeps elevated access."""
+    r = requests.get("https://api.clerk.com/v1/sessions", timeout=10, headers=_clerk_headers(),
+                     params={"user_id": user_id, "status": "active", "limit": 100})
+    r.raise_for_status()
+    rows = r.json()
+    rows = rows.get("data", rows) if isinstance(rows, dict) else rows
+    revoked = 0
+    for s in rows:
+        rr = requests.post(f'https://api.clerk.com/v1/sessions/{s["id"]}/revoke', timeout=10, headers=_clerk_headers())
+        revoked += 1 if rr.ok else 0
+    return revoked
 
 
 async def brand_org() -> dict:

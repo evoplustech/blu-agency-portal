@@ -13,7 +13,8 @@ from starlette.concurrency import run_in_threadpool
 from starlette.middleware.cors import CORSMiddleware
 
 from clerk_auth import clerk_router
-from core import (ENV, IN_ENV, PERMS, agency_side, audit, base_url, brand_side, campaign_ids, client, db, get_one, need,
+from core import (ENV, IN_ENV, PERMS, agency_side, audit, base_url, brand_side, campaign_ids, clerk_has_password,
+                  clerk_profile, clerk_revoke_sessions, clerk_verify_password, client, db, get_one, need,
                   new_id, notify, now, now_iso, outbox_worker, principal, scope, sha, to_utc)
 from storage import APP_NAME, get_object, put_object
 from workflow import router as workflow_router
@@ -183,6 +184,171 @@ async def accept_invitation(body: AcceptIn, p: dict = Depends(principal)):
     await notify(await brand_side(inv["brand_id"]), "Invitation accepted",
                  f'{p.get("name")} accepted the {inv["kind"]} invitation.', "/agencies", brand_id=inv["brand_id"])
     return {"ok": True, "role": member["role"]}
+
+
+# ---------- ownership ----------
+class OwnerInviteIn(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    email: str
+    expires_in_days: int = Field(default=7, ge=1, le=60)
+    transfer: bool = True
+    password: Optional[str] = None
+    confirm_phrase: Optional[str] = None
+
+
+class OwnerAcceptIn(BaseModel):
+    token: Optional[str] = None
+    invitation_id: Optional[str] = None
+
+
+def owner_view(i: dict) -> dict:
+    v = invite_view(i)
+    if v["status"] == "revoked":
+        v["status"] = "cancelled"
+    return v | {"invitee_name": i.get("invitee_name"), "transfer": bool(i.get("transfer_from")),
+                "transfer_from_name": i.get("transfer_from_name"), "completed_at": i.get("completed_at")}
+
+
+async def _reauthenticate(p: dict, password: Optional[str], phrase: Optional[str]) -> None:
+    """The current owner proves it is really them before an ownership change."""
+    has_password = await run_in_threadpool(clerk_has_password, p["user_id"])
+    if has_password:
+        if not password or not await run_in_threadpool(clerk_verify_password, p["user_id"], password):
+            raise HTTPException(403, "That password does not match your account")
+    elif (phrase or "").strip().upper() != "TRANSFER":
+        raise HTTPException(403, 'Type TRANSFER to confirm (your account signs in with Google, so there is no password to check)')
+
+
+@api.get("/ownership/invitations")
+async def list_owner_invitations(p: dict = Depends(need("team"))):
+    rows = await db.invitations.find({"brand_id": p["brand_id"], "kind": "owner"}, {"_id": 0}).sort("created_at", -1).to_list(500)
+    return [owner_view(i) for i in rows]
+
+
+@api.post("/ownership/invitations")
+async def create_owner_invitation(body: OwnerInviteIn, p: dict = Depends(need("team"))):
+    email = body.email.strip().lower()
+    if "@" not in email:
+        raise HTTPException(422, "Enter a valid email address")
+    if email == (p.get("email") or "").lower():
+        raise HTTPException(422, "You already own this workspace")
+    existing = await db.users.find_one({"email": email, "brand_id": p["brand_id"], "role": "owner", **IN_ENV}, {"_id": 0})
+    if existing:
+        raise HTTPException(409, "That person is already a BluBridge owner")
+    await _reauthenticate(p, body.password, body.confirm_phrase)
+    token = secrets.token_urlsafe(32)
+    inv = {"id": new_id(), "brand_id": p["brand_id"], "kind": "owner", "email": email, "invitee_name": body.name.strip(),
+           "agency_name": None, "agency_id": None, "token_hash": sha(token), "status": "pending",
+           "created_at": now_iso(), "expires_at": (now() + timedelta(days=body.expires_in_days)).isoformat(),
+           "created_by": p["user_id"], "created_by_name": p.get("name"),
+           "transfer_from": p["user_id"] if body.transfer else None,
+           "transfer_from_name": p.get("name") if body.transfer else None}
+    await db.invitations.insert_one(inv.copy())
+    await audit(p, "ownership.transfer_initiated" if body.transfer else "ownership.invited", "invitation", inv["id"],
+                f'{email} invited as owner' + (f' — {p.get("name")} steps down on acceptance' if body.transfer else ""))
+    path = f"/invite/{token}"
+    await notify([], "You have been invited to own the BluBridge portal",
+                 f'{p.get("name")} invited you to take BluBridge owner access. Sign in with {email}, verify your email '
+                 f'and accept from Settings. This single-use invitation expires in {body.expires_in_days} days.',
+                 path, email_to=email, brand_id=p["brand_id"])
+    return {**owner_view(inv), "link": f"{base_url.get()}{path}"}
+
+
+@api.post("/ownership/invitations/{inv_id}/resend")
+async def resend_owner_invitation(inv_id: str, p: dict = Depends(need("team"))):
+    inv = await get_one("invitations", inv_id, {"brand_id": p["brand_id"], "kind": "owner"})
+    if owner_view(inv)["status"] not in ("pending", "expired"):
+        raise HTTPException(409, f'This invitation is {owner_view(inv)["status"]}')
+    token = secrets.token_urlsafe(32)
+    await db.invitations.update_one({"id": inv_id}, {"$set": {
+        "token_hash": sha(token), "status": "pending",
+        "expires_at": (now() + timedelta(days=7)).isoformat(), "resent_at": now_iso()}})
+    await audit(p, "ownership.invitation_resent", "invitation", inv_id, inv["email"])
+    path = f"/invite/{token}"
+    await notify([], "Your BluBridge ownership invitation",
+                 f'{p.get("name")} resent your invitation to take BluBridge owner access. The previous link no longer '
+                 f'works. Sign in with {inv["email"]}, verify your email and accept from Settings.',
+                 path, email_to=inv["email"], brand_id=p["brand_id"])
+    return {"ok": True, "link": f"{base_url.get()}{path}"}
+
+
+@api.post("/ownership/invitations/{inv_id}/cancel")
+async def cancel_owner_invitation(inv_id: str, p: dict = Depends(need("team"))):
+    res = await db.invitations.update_one({"id": inv_id, "brand_id": p["brand_id"], "kind": "owner", "status": "pending"},
+                                          {"$set": {"status": "revoked", "revoked_at": now_iso()}})
+    if not res.matched_count:
+        raise HTTPException(404, "No pending ownership invitation found")
+    await audit(p, "ownership.invitation_cancelled", "invitation", inv_id)
+    return {"ok": True}
+
+
+@api.get("/ownership/pending-for-me")
+async def my_owner_invitation(p: dict = Depends(principal)):
+    email = (p.get("email") or "").lower()
+    if not email:
+        return None
+    rows = await db.invitations.find({"kind": "owner", "email": email, "status": "pending"}, {"_id": 0}).sort("created_at", -1).to_list(5)
+    live = [i for i in rows if owner_view(i)["status"] == "pending"]
+    if not live:
+        return None
+    i = live[0]
+    return {"id": i["id"], "email": i["email"], "expires_at": i["expires_at"], "created_by_name": i.get("created_by_name"),
+            "transfer": bool(i.get("transfer_from")), "transfer_from_name": i.get("transfer_from_name")}
+
+
+@api.post("/ownership/accept")
+async def accept_ownership(body: OwnerAcceptIn, p: dict = Depends(principal)):
+    q = {"kind": "owner"}
+    if body.token:
+        q["token_hash"] = sha(body.token)
+    elif body.invitation_id:
+        q["id"] = body.invitation_id
+    else:
+        raise HTTPException(422, "No invitation given")
+    inv = await db.invitations.find_one(q, {"_id": 0})
+    if not inv:
+        raise HTTPException(404, "Invitation not found")
+    if owner_view(inv)["status"] != "pending":
+        raise HTTPException(410, f'This invitation is {owner_view(inv)["status"]}')
+    prof = await run_in_threadpool(clerk_profile, p["user_id"])
+    if inv["email"] not in prof["verified"]:
+        raise HTTPException(403, f'Sign in with {inv["email"]} and verify that address before accepting')
+    won = await db.invitations.update_one({"id": inv["id"], "status": "pending"},
+                                          {"$set": {"status": "accepted", "accepted_at": now_iso(),
+                                                    "accepted_by": p["user_id"], "accepted_by_name": p.get("name")}})
+    if not won.modified_count:
+        raise HTTPException(410, "This invitation was already used")
+    brand_id = inv["brand_id"]
+    await db.users.update_one({"user_id": p["user_id"]}, {"$set": {
+        "role": "owner", "org_id": brand_id, "org_type": "brand", "brand_id": brand_id,
+        "email": inv["email"], "name": p.get("name") or inv.get("invitee_name"), "env": ENV}})
+    fresh = await db.users.find_one({"user_id": p["user_id"]}, {"_id": 0}) or {}
+    if fresh.get("role") != "owner" or fresh.get("brand_id") != brand_id:
+        await db.invitations.update_one({"id": inv["id"]}, {"$set": {"status": "pending"}, "$unset": {"accepted_at": "", "accepted_by": "", "accepted_by_name": ""}})
+        raise HTTPException(500, "Ownership could not be granted; nothing was changed")
+    actor = {**p, "role": "owner", "org_id": brand_id, "org_type": "brand", "brand_id": brand_id}
+    await audit(actor, "ownership.accepted", "user", p["user_id"], f'{inv["email"]} now has BluBridge owner access')
+    prev_id = inv.get("transfer_from")
+    stepped_down = None
+    if prev_id and prev_id != p["user_id"]:
+        remaining = await db.users.count_documents({"brand_id": brand_id, "org_type": "brand", "role": "owner",
+                                                   "user_id": {"$ne": prev_id}, **IN_ENV})
+        prev = await db.users.find_one({"user_id": prev_id}, {"_id": 0}) or {}
+        if remaining >= 1 and prev.get("role") == "owner":
+            await db.users.update_one({"user_id": prev_id}, {"$set": {"role": "reviewer", "org_type": "brand",
+                                                                     "org_id": brand_id, "brand_id": brand_id}})
+            with suppress(Exception):
+                await run_in_threadpool(clerk_revoke_sessions, prev_id)
+            stepped_down = prev.get("email")
+            await audit(actor, "ownership.transferred", "user", prev_id,
+                        f'{prev.get("email")} stepped down to reviewer; {inv["email"]} is the owner')
+            await notify([prev_id], "Ownership transferred",
+                         f'{p.get("name")} accepted BluBridge ownership. Your access is now reviewer level.',
+                         "/settings", brand_id=brand_id)
+    await db.invitations.update_one({"id": inv["id"]}, {"$set": {"completed_at": now_iso()}})
+    await notify(await brand_side(brand_id), "New BluBridge owner",
+                 f'{p.get("name") or inv["email"]} accepted owner access.', "/settings", brand_id=brand_id)
+    return {"ok": True, "role": "owner", "stepped_down": stepped_down}
 
 
 @api.get("/agencies")
