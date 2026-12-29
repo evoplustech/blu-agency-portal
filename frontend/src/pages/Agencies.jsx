@@ -28,7 +28,7 @@ export default function Agencies() {
   const shown = (invites || []).filter((i) => tab === "all" || i.status === tab);
   return (
     <Page testid="view-agencies" eyebrow="Network" title="Agencies" sub="Invite one coordinator per agency by email or private link. Invitations expire and can be revoked."
-      actions={owner && <Button data-testid="invite-open-button" className="bg-blue-800 hover:bg-blue-900" onClick={() => { setLink(""); setOpen(true); }}><Plus className="mr-1.5 h-4 w-4" />Invite</Button>}>
+      actions={owner && <Button data-testid="invite-open-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" onClick={() => { setLink(""); setOpen(true); }}><Plus className="mr-1.5 h-4 w-4" />Invite</Button>}>
       <h2 className="mb-3 text-base font-semibold">Agencies on the portal</h2>
       {!agencies?.length ? <Empty>No agency has accepted an invitation yet.</Empty> : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -37,7 +37,7 @@ export default function Agencies() {
               <p className="text-base font-semibold text-slate-900">{a.name}</p>
               <p className="mt-1 text-sm text-slate-600">{a.contact?.name} · {a.contact?.email}</p>
               <p className="mt-3 font-mono text-xs text-slate-500">{a.campaigns} campaign(s) · {a.accounts} proposed account(s)</p>
-              <Link to={`/accounts?agency_id=${a.id}`} data-testid={`agency-accounts-link-${a.id}`} className="mt-3 inline-block text-xs font-medium text-blue-700 hover:underline">View proposed accounts</Link>
+              <Link to={`/accounts?agency_id=${a.id}`} data-testid={`agency-accounts-link-${a.id}`} className="mt-3 inline-block text-xs font-medium text-[#13306B] hover:underline">View proposed accounts</Link>
             </Card>
           ))}
         </div>
@@ -49,7 +49,7 @@ export default function Agencies() {
             <div className="flex flex-wrap gap-1">
               {TABS.map((t) => (
                 <button key={t} data-testid={`invite-tab-${t}`} onClick={() => setTab(t)}
-                  className={`rounded-full px-3 py-1 text-xs font-medium capitalize transition-colors ${tab === t ? "bg-slate-900 text-white" : "bg-white text-slate-600 hover:bg-slate-100"}`}>{t}</button>
+                  className={`rounded-full px-3 py-1 text-xs font-medium capitalize transition-colors ${tab === t ? "bg-slate-900 text-white" : "bg-[#FFFDF7] text-slate-600 hover:bg-slate-100"}`}>{t}</button>
               ))}
             </div>
           </div>
@@ -85,7 +85,7 @@ export default function Agencies() {
             {form.kind === "agency" && <Field label="Agency name"><input data-testid="invite-agency-name-input" className={inputCls} value={form.agency_name} onChange={set("agency_name")} /></Field>}
             <Field label="Email" hint={form.kind === "agency" ? "Leave blank to invite by private link only." : "Required for reviewers."}><input data-testid="invite-email-input" type="email" className={inputCls} value={form.email} onChange={set("email")} /></Field>
             <Field label="Expires after (days)"><input data-testid="invite-expiry-input" type="number" min="1" max="60" className={inputCls} value={form.expires_in_days} onChange={set("expires_in_days")} /></Field>
-            <Button data-testid="invite-submit-button" className="bg-blue-800 hover:bg-blue-900" onClick={submit}>Create invitation</Button>
+            <Button data-testid="invite-submit-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" onClick={submit}>Create invitation</Button>
           </div>
         )}
       </Modal>

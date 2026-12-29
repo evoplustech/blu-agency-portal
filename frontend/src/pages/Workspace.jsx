@@ -22,7 +22,7 @@ export default function Workspace() {
       sub="Everything assigned to your agency. You can submit and report, but only BluBridge approves and verifies.">
       <div className="grid gap-4 sm:grid-cols-3">
         {[["Briefs assigned", campaigns?.length, "/campaigns"], ["Accounts proposed", accounts?.length, "/accounts"], ["Posts to deliver", slots?.length, "/approvals?status=all"]].map(([t, n, to]) => (
-          <Link key={t} to={to} data-testid={`workspace-stat-${t.toLowerCase().replace(/ /g, "-")}`} className="rounded-lg border border-slate-200 bg-white p-5 transition-colors hover:border-blue-500">
+          <Link key={t} to={to} data-testid={`workspace-stat-${t.toLowerCase().replace(/ /g, "-")}`} className="rounded-lg border border-[#DED8CC] bg-[#FFFDF7] p-5 transition-colors hover:border-[#0B1B3C]">
             <p className="font-mono text-3xl font-bold text-slate-900">{n ?? "–"}</p>
             <p className="mt-2 text-sm text-slate-600">{t}</p>
           </Link>
@@ -41,7 +41,7 @@ export default function Workspace() {
                     <td className={td}>{s.campaign_title}</td>
                     <td className={td}>{s.account ? `${s.account.public_name} · ${s.account.platform}` : "—"}</td>
                     <td className={`${td} font-mono text-xs ${s.overdue ? "text-rose-700" : "text-slate-500"}`}>{fmt(s.due_at, s.timezone)}</td>
-                    <td className={td}><Link data-testid={`workspace-open-${s.id}`} to={`/slots/${s.id}`} className="text-sm font-medium text-blue-800 hover:underline">Open</Link></td>
+                    <td className={td}><Link data-testid={`workspace-open-${s.id}`} to={`/slots/${s.id}`} className="text-sm font-medium text-[#0B1B3C] hover:underline">Open</Link></td>
                   </tr>
                 ))}
               </Table>

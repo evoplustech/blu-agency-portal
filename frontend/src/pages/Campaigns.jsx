@@ -36,7 +36,7 @@ function CampaignForm({ initial, agencies, team, onSave, testid }) {
         <div className="flex flex-wrap gap-2">
           {[...CHANNELS, ...f.channel_mix.filter((c) => !CHANNELS.includes(c))].map((c) => (
             <button key={c} type="button" data-testid={`campaign-channel-${c.toLowerCase().replace(/ /g, "-")}`} onClick={() => setF({ ...f, channel_mix: toggle(f.channel_mix, c) })}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${f.channel_mix.includes(c) ? "border-blue-700 bg-blue-50 text-blue-800" : "border-slate-300 bg-white text-slate-600 hover:border-blue-400"}`}>{c}</button>
+              className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${f.channel_mix.includes(c) ? "border-[#0B1B3C] bg-[#0B1B3C] text-[#FFFDF7]" : "border-[#CFC8B9] bg-[#FFFDF7] text-slate-600 hover:border-[#0B1B3C]"}`}>{c}</button>
           ))}
         </div>
         <div className="mt-2 flex gap-2">
@@ -58,18 +58,18 @@ function CampaignForm({ initial, agencies, team, onSave, testid }) {
           <div className="flex flex-wrap gap-2">
             {team.filter((t) => t.role === "reviewer").map((t) => (
               <button key={t.user_id} type="button" data-testid={`campaign-reviewer-${t.user_id}`} onClick={() => setF({ ...f, reviewer_ids: toggle(f.reviewer_ids, t.user_id) })}
-                className={`rounded-full border px-3 py-1 text-xs transition-colors ${f.reviewer_ids.includes(t.user_id) ? "border-blue-700 bg-blue-50 text-blue-800" : "border-slate-300 bg-white text-slate-600"}`}>{t.name || t.email}</button>
+                className={`rounded-full border px-3 py-1 text-xs transition-colors ${f.reviewer_ids.includes(t.user_id) ? "border-[#0B1B3C] bg-[#0B1B3C] text-[#FFFDF7]" : "border-[#CFC8B9] bg-[#FFFDF7] text-slate-600"}`}>{t.name || t.email}</button>
             ))}
           </div>
         </Field>
       )}
       {agencies && (
-        <div className="grid gap-4 border-t border-slate-100 pt-4 sm:grid-cols-[2fr_1fr]">
+        <div className="grid gap-4 border-t border-[#E6E1D6] pt-4 sm:grid-cols-[2fr_1fr]">
           <Field label="Assign an agency now (optional)"><Sel testid="campaign-agency-select" value={assign.agency_id} onChange={(v) => setAssign({ ...assign, agency_id: v })} placeholder="No agency yet" options={agencies.map((a) => [a.id, a.name])} /></Field>
           <Field label="Promised posts"><input data-testid="campaign-promised-input" type="number" min="1" className={inputCls} value={assign.promised_posts} onChange={(e) => setAssign({ ...assign, promised_posts: e.target.value })} /></Field>
         </div>
       )}
-      <Button data-testid="campaign-save-button" className="bg-blue-800 hover:bg-blue-900" disabled={f.title.trim().length < 2} onClick={save}>Save campaign</Button>
+      <Button data-testid="campaign-save-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" disabled={f.title.trim().length < 2} onClick={save}>Save campaign</Button>
     </div>
   );
 }
@@ -89,11 +89,11 @@ export function Campaigns() {
   return (
     <Page testid="view-campaigns" eyebrow="Briefs" title={owner ? "Campaigns" : "Briefs assigned to you"}
       sub="A campaign holds its own agencies, promised posts, deadlines, research updates and private conversation."
-      actions={owner && <Button data-testid="campaign-new-button" className="bg-blue-800 hover:bg-blue-900" onClick={() => setOpen(true)}><Plus className="mr-1.5 h-4 w-4" />New campaign</Button>}>
+      actions={owner && <Button data-testid="campaign-new-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" onClick={() => setOpen(true)}><Plus className="mr-1.5 h-4 w-4" />New campaign</Button>}>
       {!campaigns?.length ? <Empty>No campaigns yet.</Empty> : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {campaigns.map((c) => (
-            <Link key={c.id} to={`/campaigns/${c.id}`} data-testid={`campaign-card-${c.id}`} className="rounded-lg border border-slate-200 bg-white p-5 transition-colors hover:border-blue-500">
+            <Link key={c.id} to={`/campaigns/${c.id}`} data-testid={`campaign-card-${c.id}`} className="rounded-lg border border-[#DED8CC] bg-[#FFFDF7] p-5 transition-colors hover:border-[#0B1B3C]">
               <div className="flex items-center justify-between gap-2">
                 <Mono>{c.code}</Mono>
                 <StatusBadge status={c.status} />
@@ -114,15 +114,15 @@ export function Campaigns() {
 }
 
 const SourceRow = ({ s, canRelease, onRelease }) => (
-  <div data-testid={`source-row-${s.id}`} className="border-b border-slate-100 py-4 last:border-0">
+  <div data-testid={`source-row-${s.id}`} className="border-b border-[#E6E1D6] py-4 last:border-0">
     <div className="flex flex-wrap items-center gap-2">
       <Mono>{s.label}</Mono>
       <p className="text-sm font-semibold text-slate-900">{s.title}</p>
       {s.superseded && <StatusBadge status="superseded" />}
-      {!s.released && <span className="rounded-full border border-slate-300 bg-slate-50 px-2 py-0.5 text-xs text-slate-600">Not released</span>}
+      {!s.released && <span className="rounded-full border border-[#CFC8B9] bg-[#F3EFE7] px-2 py-0.5 text-xs text-slate-600">Not released</span>}
       {canRelease && !s.released && <Button size="sm" variant="outline" data-testid={`source-release-${s.id}`} onClick={() => onRelease(s.id)}><SendIcon className="mr-1.5 h-3.5 w-3.5" />Release to agencies</Button>}
     </div>
-    {s.approved_wording && <p className="mt-2 whitespace-pre-wrap rounded-md bg-slate-50 p-3 text-sm text-slate-800">{s.approved_wording}</p>}
+    {s.approved_wording && <p className="mt-2 whitespace-pre-wrap rounded-md bg-[#F3EFE7] p-3 text-sm text-slate-800">{s.approved_wording}</p>}
     <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 text-xs text-slate-600 sm:grid-cols-4">
       {[["Model", s.model], ["Run ID", s.run_id], ["Checkpoint", s.checkpoint], ["Metric", s.metric],
         ["Value", [s.value, s.units].filter(Boolean).join(" ")], ["Baseline", s.baseline], ["Hardware", s.hardware],
@@ -131,7 +131,7 @@ const SourceRow = ({ s, canRelease, onRelease }) => (
       ))}
     </dl>
     {s.test_conditions && <p className="mt-2 text-xs text-slate-600"><span className="font-medium">Test conditions:</span> {s.test_conditions}</p>}
-    {s.reference_link && <a href={s.reference_link} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs text-blue-700 hover:underline">Benchmark reference</a>}
+    {s.reference_link && <a href={s.reference_link} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs text-[#13306B] hover:underline">Benchmark reference</a>}
     {!!s.attachments?.length && <div className="mt-2"><FileLinks ids={s.attachments.map((f) => f.id)} files={Object.fromEntries(s.attachments.map((f) => [f.id, f]))} /></div>}
     {s.private_notes && <p data-testid={`source-private-${s.id}`} className="mt-3 rounded-md border border-amber-300 bg-amber-50 p-2 text-xs text-amber-900"><span className="font-semibold">Private working notes (BluBridge only):</span> {s.private_notes}</p>}
   </div>
@@ -179,7 +179,7 @@ export function CampaignDetail() {
         <>
           <Button variant="outline" data-testid="campaign-edit-button" onClick={() => setEditOpen(true)}>Edit campaign</Button>
           <Button variant="outline" data-testid="assignment-open-button" onClick={() => setAssignOpen(true)}>Assign agency</Button>
-          <Button data-testid="source-new-button" className="bg-blue-800 hover:bg-blue-900" onClick={() => setSrcOpen(true)}><Plus className="mr-1.5 h-4 w-4" />Research update</Button>
+          <Button data-testid="source-new-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" onClick={() => setSrcOpen(true)}><Plus className="mr-1.5 h-4 w-4" />Research update</Button>
         </>
       )}>
       <div className="grid gap-6 lg:grid-cols-3">
@@ -193,7 +193,7 @@ export function CampaignDetail() {
               <Table testid="campaign-slots-table" head={["Slot", "Agency", "Account", "Status", "Due"]}>
                 {slots.map((x) => (
                   <tr key={x.id} data-testid={`slot-row-${x.id}`}>
-                    <td className={td}><Link to={`/slots/${x.id}`} className="font-mono text-xs font-semibold text-blue-800 hover:underline">{x.code}</Link></td>
+                    <td className={td}><Link to={`/slots/${x.id}`} className="font-mono text-xs font-semibold text-[#0B1B3C] hover:underline">{x.code}</Link></td>
                     <td className={td}>{x.agency_name}</td>
                     <td className={td}>{x.account ? `${x.account.public_name} · ${x.account.platform}` : "—"}</td>
                     <td className={td}><StatusBadge status={x.status} /></td>
@@ -210,7 +210,7 @@ export function CampaignDetail() {
               {[["Timezone", tzLabel(tz)], ["Channel mix", c.channel_mix?.join(", ") || "Any"], ["Release opens", fmt(c.release_start, tz)],
                 ["Release closes", fmt(c.release_end, tz)], ["Draft deadline", fmt(c.draft_deadline, tz)], ["Publish deadline", fmt(c.publish_deadline, tz)],
                 ["Proof required", c.proof_requirements || "Live link or agreed private evidence"]].map(([k, v]) => (
-                <div key={k} className="flex flex-wrap justify-between gap-2 border-b border-slate-100 pb-2 last:border-0">
+                <div key={k} className="flex flex-wrap justify-between gap-2 border-b border-[#E6E1D6] pb-2 last:border-0">
                   <dt className="text-slate-500">{k}</dt><dd className="text-right font-medium text-slate-900">{v}</dd>
                 </div>
               ))}
@@ -221,7 +221,7 @@ export function CampaignDetail() {
               <ul className="space-y-2 text-sm">
                 {data.assignments.map((a) => (
                   <li key={a.id} data-testid={`assignment-row-${a.id}`} className="flex items-center justify-between gap-2">
-                    <button className={`text-left font-medium ${chat === a.agency_id ? "text-blue-800" : "text-slate-800"}`} data-testid={`assignment-chat-${a.agency_id}`} onClick={() => setParams({ chat: a.agency_id })}>{a.agency_name || "Your agency"}</button>
+                    <button className={`text-left font-medium ${chat === a.agency_id ? "text-[#0B1B3C]" : "text-slate-800"}`} data-testid={`assignment-chat-${a.agency_id}`} onClick={() => setParams({ chat: a.agency_id })}>{a.agency_name || "Your agency"}</button>
                     <Mono>{a.promised_posts} posts</Mono>
                   </li>
                 ))}
@@ -254,7 +254,7 @@ export function CampaignDetail() {
           <Field label="Chart attachments"><FilePicker testid="source-file" campaignId={id} value={files} onChange={setFiles} /></Field>
           <Field label="Private working notes" hint="Never shown to agencies."><textarea data-testid="source-private-input" rows={2} className={inputCls} value={src.private_notes} onChange={s("private_notes")} /></Field>
           <label className="flex items-center gap-2 text-sm"><input data-testid="source-release-checkbox" type="checkbox" checked={src.released} onChange={(e) => setSrc({ ...src, released: e.target.checked })} />Release to assigned agencies now</label>
-          <Button data-testid="source-save-button" className="bg-blue-800 hover:bg-blue-900" disabled={src.title.trim().length < 2} onClick={saveSource}>Save update</Button>
+          <Button data-testid="source-save-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" disabled={src.title.trim().length < 2} onClick={saveSource}>Save update</Button>
         </div>
       </Modal>
 
@@ -271,7 +271,7 @@ export function CampaignDetail() {
         <div className="space-y-4">
           <Field label="Agency"><Sel testid="assignment-agency-select" value={assign.agency_id} onChange={(v) => setAssign({ ...assign, agency_id: v })} placeholder="Select an agency" options={(agencies || []).map((a) => [a.id, a.name])} /></Field>
           <Field label="Promised posts" hint="Increasing this adds slots. Scope is only reduced by removing individual slots."><input data-testid="assignment-promised-input" type="number" min="1" className={inputCls} value={assign.promised_posts} onChange={(e) => setAssign({ ...assign, promised_posts: e.target.value })} /></Field>
-          <Button data-testid="assignment-save-button" className="bg-blue-800 hover:bg-blue-900" disabled={!assign.agency_id}
+          <Button data-testid="assignment-save-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" disabled={!assign.agency_id}
             onClick={async () => { if (await act(() => api.post(`/campaigns/${id}/assignments`, { agency_id: assign.agency_id, promised_posts: Number(assign.promised_posts) }), "Agency assigned")) setAssignOpen(false); }}>
             <Megaphone className="mr-1.5 h-4 w-4" />Save assignment
           </Button>

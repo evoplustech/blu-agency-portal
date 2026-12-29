@@ -10,7 +10,7 @@ const PART_SEP = "\n---\n";
 const REVIEW_FLAGS = [["wrong_account", "Wrong account"], ["changed_content", "Content changed after approval"], ["missing_disclosure", "Disclosure missing"]];
 
 const Row = ({ k, children }) => (
-  <div className="flex flex-wrap justify-between gap-2 border-b border-slate-100 py-2 last:border-0">
+  <div className="flex flex-wrap justify-between gap-2 border-b border-[#E6E1D6] py-2 last:border-0">
     <dt className="text-xs uppercase tracking-wide text-slate-500">{k}</dt>
     <dd className="text-right text-sm text-slate-900">{children}</dd>
   </div>
@@ -18,21 +18,21 @@ const Row = ({ k, children }) => (
 
 function DraftCard({ d, files, tz, current }) {
   return (
-    <div data-testid={`draft-version-${d.version}`} className={`rounded-lg border p-4 ${current ? "border-blue-300 bg-blue-50/40" : "border-slate-200 bg-white"}`}>
+    <div data-testid={`draft-version-${d.version}`} className={`rounded-lg border p-4 ${current ? "border-[#0B1B3C]/40 bg-[#0B1B3C]/[0.04]" : "border-[#DED8CC] bg-[#FFFDF7]"}`}>
       <div className="flex flex-wrap items-center gap-2">
         <Mono>v{d.version}</Mono>
         <StatusBadge status={d.status} />
         <Mono>{d.source_label}</Mono>
         <span className="text-xs text-slate-500">{d.account_snapshot?.public_name} · {d.account_snapshot?.platform} (identity v{d.account_snapshot?.identity_version})</span>
       </div>
-      {d.parts.map((p, i) => <p key={i} className="mt-3 whitespace-pre-wrap rounded-md bg-white p-3 text-sm text-slate-800 shadow-sm">{p}</p>)}
-      {!!d.links.length && <ul className="mt-2 space-y-1 text-xs">{d.links.map((l) => <li key={l}><a href={l} target="_blank" rel="noreferrer" className="text-blue-700 hover:underline">{l}</a></li>)}</ul>}
+      {d.parts.map((p, i) => <p key={i} className="mt-3 whitespace-pre-wrap rounded-md bg-[#FFFDF7] p-3 text-sm text-slate-800 shadow-sm">{p}</p>)}
+      {!!d.links.length && <ul className="mt-2 space-y-1 text-xs">{d.links.map((l) => <li key={l}><a href={l} target="_blank" rel="noreferrer" className="text-[#13306B] hover:underline">{l}</a></li>)}</ul>}
       <div className="mt-2"><FileLinks ids={d.attachment_ids} files={files} /></div>
       <p className="mt-3 text-xs text-slate-600"><span className="font-medium">Disclosure:</span> {d.disclosure}</p>
       <p className="mt-1 text-xs text-slate-600"><span className="font-medium">Planned for:</span> {fmt(d.scheduled_at, tz)} · <span className="font-medium">Destination:</span> {d.destination || "Main feed"}</p>
       <p className="mt-1 font-mono text-[11px] text-slate-400">Submitted by {d.submitted_by_name} · {fmt(d.created_at, tz)}</p>
       {d.decision && (
-        <div data-testid={`draft-decision-${d.version}`} className="mt-3 rounded-md border border-slate-200 bg-white p-3 text-xs">
+        <div data-testid={`draft-decision-${d.version}`} className="mt-3 rounded-md border border-[#DED8CC] bg-[#FFFDF7] p-3 text-xs">
           <p className="font-semibold capitalize text-slate-800">{d.decision.decision.replace(/_/g, " ")} by {d.decision.by} · {fmt(d.decision.at, tz)}</p>
           {d.decision.reason && <p className="mt-1 text-slate-600">{d.decision.reason}</p>}
           <p className="mt-1 text-slate-500">Bound to {d.decision.bound_to.account.platform} {d.decision.bound_to.account.handle || d.decision.bound_to.account.identifier}, source {d.decision.bound_to.source}, {fmt(d.decision.bound_to.scheduled_at, tz)}</p>
@@ -127,11 +127,11 @@ export default function SlotDetail() {
       actions={
         <>
           {canSubmit && ["awaiting_submission", "in_review", "changes_requested", "approved", "issue_raised"].includes(slot.status) &&
-            <Button data-testid="draft-compose-button" className="bg-blue-800 hover:bg-blue-900" onClick={() => setCompose(true)}>{current ? "Submit new version" : "Submit draft"}</Button>}
+            <Button data-testid="draft-compose-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" onClick={() => setCompose(true)}>{current ? "Submit new version" : "Submit draft"}</Button>}
           {canDecide && slot.status === "in_review" && current &&
-            <Button data-testid="draft-decide-button" className="bg-blue-800 hover:bg-blue-900" onClick={() => setDecision({ open: true, draft_id: current.id, version: current.version, decision: "approve", reason: "", approve_account: data.account?.status !== "approved" })}><ShieldCheck className="mr-1.5 h-4 w-4" />Review content</Button>}
+            <Button data-testid="draft-decide-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" onClick={() => setDecision({ open: true, draft_id: current.id, version: current.version, decision: "approve", reason: "", approve_account: data.account?.status !== "approved" })}><ShieldCheck className="mr-1.5 h-4 w-4" />Review content</Button>}
           {canReport && ["approved", "published_awaiting_verification", "issue_raised"].includes(slot.status) &&
-            <Button data-testid="publication-report-button" className="bg-blue-800 hover:bg-blue-900" onClick={() => setReport({ open: true, live_url: pub?.live_url || "", published_at: isoToLocal(pub?.published_at, tz) || isoToLocal(new Date().toISOString(), tz), evidence_note: "" })}><Upload className="mr-1.5 h-4 w-4" />Report publication</Button>}
+            <Button data-testid="publication-report-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" onClick={() => setReport({ open: true, live_url: pub?.live_url || "", published_at: isoToLocal(pub?.published_at, tz) || isoToLocal(new Date().toISOString(), tz), evidence_note: "" })}><Upload className="mr-1.5 h-4 w-4" />Report publication</Button>}
           {canVerify && pub && slot.status !== "verified" &&
             <Button data-testid="publication-verify-button" className="bg-emerald-700 hover:bg-emerald-800" onClick={() => setVerify({ open: true, decision: "verify", reason: "", flags: [] })}><BadgeCheck className="mr-1.5 h-4 w-4" />Check evidence</Button>}
         </>
@@ -146,7 +146,7 @@ export default function SlotDetail() {
 
           <Card title="Publication evidence" testid="slot-publications">
             {!data.publications.length ? <Empty>Nothing reported yet. Publishing instructions are released only when both approvals are current.</Empty> : data.publications.map((x) => (
-              <div key={x.id} data-testid={`publication-${x.id}`} className="space-y-3 border-b border-slate-100 pb-4 last:border-0">
+              <div key={x.id} data-testid={`publication-${x.id}`} className="space-y-3 border-b border-[#E6E1D6] pb-4 last:border-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusBadge status={x.status} />
                   <Mono>approved v{x.approved_version}</Mono>
@@ -154,8 +154,8 @@ export default function SlotDetail() {
                   {(x.reviewer_flags || []).map((f) => <Flag key={f} testid={`publication-reviewer-flag-${f}`}>{f.replace(/_/g, " ")}</Flag>)}
                 </div>
                 {x.reports.map((r, i) => (
-                  <div key={i} className="rounded-md border border-slate-200 p-3 text-sm">
-                    {r.live_url ? <a href={r.live_url} target="_blank" rel="noreferrer" className="break-all font-medium text-blue-700 hover:underline">{r.live_url}</a> : <span className="text-slate-700">Private channel evidence</span>}
+                  <div key={i} className="rounded-md border border-[#DED8CC] p-3 text-sm">
+                    {r.live_url ? <a href={r.live_url} target="_blank" rel="noreferrer" className="break-all font-medium text-[#13306B] hover:underline">{r.live_url}</a> : <span className="text-slate-700">Private channel evidence</span>}
                     <p className="mt-1 text-xs text-slate-600">Published {fmt(r.published_at, tz)} · reported by {r.by} on {fmt(r.at, tz)}</p>
                     {r.evidence_note && <p className="mt-1 text-xs text-slate-600">{r.evidence_note}</p>}
                     <div className="mt-2"><FileLinks ids={r.evidence_file_ids} files={data.files} /></div>
@@ -186,7 +186,7 @@ export default function SlotDetail() {
 
           <Card title="Source used" testid="slot-sources">
             {!sources.length ? <p className="text-sm text-slate-500">No research update linked yet.</p> : sources.map((s) => (
-              <div key={s.id} className="border-b border-slate-100 py-2 last:border-0">
+              <div key={s.id} className="border-b border-[#E6E1D6] py-2 last:border-0">
                 <p className="flex items-center gap-2 text-sm font-medium text-slate-900"><Mono>{s.label}</Mono>{s.title}{s.superseded && <StatusBadge status="superseded" />}</p>
                 {s.approved_wording && <p className="mt-1 text-xs text-slate-600">{s.approved_wording}</p>}
                 {s.earliest_publish_at && <p className="mt-1 font-mono text-[11px] text-slate-500">Not before {fmt(s.earliest_publish_at, tz)}</p>}
@@ -226,7 +226,7 @@ export default function SlotDetail() {
           <Field label="Attachments"><FilePicker testid="draft-file" campaignId={slot.campaign_id} value={dFiles} onChange={setDFiles} /></Field>
           <Field label="Disclosure wording"><input data-testid="draft-disclosure-input" className={inputCls} value={draft.disclosure} onChange={(e) => setDraft({ ...draft, disclosure: e.target.value })} /></Field>
           <Field label={`Planned publication time (${tzLabel(tz)})`}><input data-testid="draft-schedule-input" type="datetime-local" className={inputCls} value={draft.scheduled_at} onChange={(e) => setDraft({ ...draft, scheduled_at: e.target.value })} /></Field>
-          <Button data-testid="draft-submit-button" className="bg-blue-800 hover:bg-blue-900" disabled={!draft.account_id || !draft.source_update_id || !draft.text.trim() || !draft.disclosure.trim()} onClick={submitDraft}>Submit for approval</Button>
+          <Button data-testid="draft-submit-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" disabled={!draft.account_id || !draft.source_update_id || !draft.text.trim() || !draft.disclosure.trim()} onClick={submitDraft}>Submit for approval</Button>
         </div>
       </Modal>
 
@@ -240,7 +240,7 @@ export default function SlotDetail() {
               <span>Also approve the publishing account {data.account?.public_name} (identity v{data.account?.identity_version}). Without it, publishing instructions stay closed.</span></label>
           )}
           <Field label="Reason or notes" hint="Required for edits and rejections."><textarea data-testid="draft-decision-reason" rows={3} className={inputCls} value={decision.reason} onChange={(e) => setDecision({ ...decision, reason: e.target.value })} /></Field>
-          <Button data-testid="draft-decision-submit" className="bg-blue-800 hover:bg-blue-900" onClick={sendDecision}><CheckCircle2 className="mr-1.5 h-4 w-4" />Record decision</Button>
+          <Button data-testid="draft-decision-submit" className="bg-[#0B1B3C] hover:bg-[#15295A]" onClick={sendDecision}><CheckCircle2 className="mr-1.5 h-4 w-4" />Record decision</Button>
         </div>
       </Modal>
 
@@ -251,7 +251,7 @@ export default function SlotDetail() {
           <Field label={`Published at (${tzLabel(tz)})`}><input data-testid="publication-time-input" type="datetime-local" className={inputCls} value={report.published_at} onChange={(e) => setReport({ ...report, published_at: e.target.value })} /></Field>
           <Field label="Evidence files" hint="Screenshots or exports for private channels."><FilePicker testid="publication-file" campaignId={slot.campaign_id} value={eFiles} onChange={setEFiles} /></Field>
           <Field label="Note"><textarea data-testid="publication-note-input" rows={2} className={inputCls} value={report.evidence_note} onChange={(e) => setReport({ ...report, evidence_note: e.target.value })} /></Field>
-          <Button data-testid="publication-submit-button" className="bg-blue-800 hover:bg-blue-900" disabled={!report.published_at} onClick={sendReport}>Submit evidence</Button>
+          <Button data-testid="publication-submit-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" disabled={!report.published_at} onClick={sendReport}>Submit evidence</Button>
         </div>
       </Modal>
 
@@ -265,7 +265,7 @@ export default function SlotDetail() {
               <div className="flex flex-wrap gap-2">
                 {REVIEW_FLAGS.map(([v, l]) => (
                   <button key={v} type="button" data-testid={`verify-flag-${v}`} onClick={() => setVerify({ ...verify, flags: verify.flags.includes(v) ? verify.flags.filter((x) => x !== v) : [...verify.flags, v] })}
-                    className={`rounded-full border px-3 py-1 text-xs transition-colors ${verify.flags.includes(v) ? "border-rose-600 bg-rose-50 text-rose-700" : "border-slate-300 bg-white text-slate-600"}`}>{l}</button>
+                    className={`rounded-full border px-3 py-1 text-xs transition-colors ${verify.flags.includes(v) ? "border-rose-600 bg-rose-50 text-rose-700" : "border-[#CFC8B9] bg-[#FFFDF7] text-slate-600"}`}>{l}</button>
                 ))}
               </div>
             </Field>

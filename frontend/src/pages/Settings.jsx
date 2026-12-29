@@ -12,7 +12,7 @@ export default function Settings() {
         <Card title="Your access" testid="settings-profile">
           <dl className="space-y-2 text-sm">
             {[["Name", me.name], ["Email", me.email], ["Role", me.role], ["Organisation", me.org?.name], ["Brand", me.brand?.name]].map(([k, v]) => (
-              <div key={k} className="flex justify-between gap-2 border-b border-slate-100 pb-2 last:border-0"><dt className="text-slate-500">{k}</dt><dd className="font-medium text-slate-900">{v || "—"}</dd></div>
+              <div key={k} className="flex justify-between gap-2 border-b border-[#E6E1D6] pb-2 last:border-0"><dt className="text-slate-500">{k}</dt><dd className="font-medium text-slate-900">{v || "—"}</dd></div>
             ))}
           </dl>
           <p className="mt-4 text-xs text-slate-500">Permissions: {me.permissions.join(", ")}</p>

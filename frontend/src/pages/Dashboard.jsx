@@ -3,9 +3,9 @@ import { useGet, useMe, fmt } from "@/lib/api";
 import { Page, Card, StatusBadge, Mono } from "@/components/bits";
 
 const Tile = ({ to, n, text, tone, testid }) => (
-  <Link to={to} data-testid={testid} className="group rounded-lg border border-slate-200 bg-white p-5 transition-colors hover:border-blue-500">
+  <Link to={to} data-testid={testid} className="group rounded-lg border border-[#DED8CC] bg-[#FFFDF7] p-5 transition-colors hover:border-[#0B1B3C]">
     <p className={`font-mono text-3xl font-bold tracking-tight ${tone || "text-slate-900"}`}>{n ?? "–"}</p>
-    <p className="mt-2 text-sm text-slate-600 group-hover:text-blue-800">{text}</p>
+    <p className="mt-2 text-sm text-slate-600 group-hover:text-[#0B1B3C]">{text}</p>
   </Link>
 );
 
@@ -35,17 +35,17 @@ export default function Dashboard() {
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <Card title="Overdue work" testid="dashboard-overdue-list">
           {!overdue?.length && <p className="text-sm text-slate-500">Nothing is overdue.</p>}
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-[#E6E1D6]">
             {overdue?.slice(0, 8).map((s) => (
               <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
-                <Link to={`/slots/${s.id}`} className="text-sm font-medium text-blue-800 hover:underline"><Mono>{s.code}</Mono> {s.campaign_title}</Link>
+                <Link to={`/slots/${s.id}`} className="text-sm font-medium text-[#0B1B3C] hover:underline"><Mono>{s.code}</Mono> {s.campaign_title}</Link>
                 <span className="flex items-center gap-2 text-xs text-rose-700"><StatusBadge status={s.status} />due {fmt(s.due_at, s.timezone)}</span>
               </li>
             ))}
           </ul>
         </Card>
         {me.role === "owner" && (
-          <Card title="Recent audit trail" right={<Link to="/settings" className="text-xs text-blue-700 hover:underline">View all</Link>} testid="dashboard-audit">
+          <Card title="Recent audit trail" right={<Link to="/settings" className="text-xs text-[#13306B] hover:underline">View all</Link>} testid="dashboard-audit">
             {!audit?.length && <p className="text-sm text-slate-500">No activity yet.</p>}
             <ul className="space-y-3">
               {audit?.map((a) => (

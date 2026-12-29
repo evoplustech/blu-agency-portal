@@ -6,32 +6,32 @@ import { useApi } from "@/lib/api";
 import { toast } from "sonner";
 
 export const STATUS = {
-  awaiting_submission: ["Awaiting submission", "bg-slate-100 text-slate-700 border-slate-300", "bg-slate-400"],
+  awaiting_submission: ["Awaiting submission", "bg-slate-100 text-slate-700 border-[#CFC8B9]", "bg-slate-400"],
   in_review: ["In review", "bg-amber-50 text-amber-800 border-amber-300", "bg-amber-500"],
   changes_requested: ["Changes requested", "bg-orange-50 text-orange-800 border-orange-300", "bg-orange-500"],
-  approved: ["Approved", "bg-blue-50 text-blue-800 border-blue-300", "bg-blue-600"],
+  approved: ["Approved", "bg-[#0B1B3C]/10 text-[#0B1B3C] border-[#0B1B3C]/30", "bg-[#0B1B3C]"],
   published_awaiting_verification: ["Published • Awaiting verification", "bg-indigo-50 text-indigo-800 border-indigo-300", "bg-indigo-500"],
   issue_raised: ["Issue raised", "bg-rose-50 text-rose-800 border-rose-300", "bg-rose-600"],
   verified: ["Verified", "bg-emerald-50 text-emerald-800 border-emerald-300", "bg-emerald-600"],
   pending: ["Pending review", "bg-amber-50 text-amber-800 border-amber-300", "bg-amber-500"],
   replacement_requested: ["Replacement requested", "bg-orange-50 text-orange-800 border-orange-300", "bg-orange-500"],
   rejected: ["Rejected", "bg-rose-50 text-rose-800 border-rose-300", "bg-rose-600"],
-  superseded: ["Superseded", "bg-slate-100 text-slate-600 border-slate-300", "bg-slate-400"],
+  superseded: ["Superseded", "bg-slate-100 text-slate-600 border-[#CFC8B9]", "bg-slate-400"],
   accepted: ["Accepted", "bg-emerald-50 text-emerald-800 border-emerald-300", "bg-emerald-600"],
-  expired: ["Expired", "bg-slate-100 text-slate-600 border-slate-300", "bg-slate-400"],
+  expired: ["Expired", "bg-slate-100 text-slate-600 border-[#CFC8B9]", "bg-slate-400"],
   revoked: ["Revoked", "bg-rose-50 text-rose-800 border-rose-300", "bg-rose-600"],
   reported: ["Evidence submitted", "bg-indigo-50 text-indigo-800 border-indigo-300", "bg-indigo-500"],
   more_proof_requested: ["More proof requested", "bg-orange-50 text-orange-800 border-orange-300", "bg-orange-500"],
   issue: ["Issue raised", "bg-rose-50 text-rose-800 border-rose-300", "bg-rose-600"],
-  active: ["Active", "bg-blue-50 text-blue-800 border-blue-300", "bg-blue-600"],
+  active: ["Active", "bg-[#0B1B3C]/10 text-[#0B1B3C] border-[#0B1B3C]/30", "bg-[#0B1B3C]"],
   closed: ["Closed", "bg-emerald-50 text-emerald-800 border-emerald-300", "bg-emerald-600"],
-  removed: ["Removed from scope", "bg-slate-100 text-slate-600 border-slate-300", "bg-slate-400"],
+  removed: ["Removed from scope", "bg-slate-100 text-slate-600 border-[#CFC8B9]", "bg-slate-400"],
   paused: ["Paused • source corrected", "bg-orange-50 text-orange-800 border-orange-300", "bg-orange-500"],
 };
 export const label = (s) => STATUS[s]?.[0] || s;
 
 export const StatusBadge = ({ status, testid }) => {
-  const [text, cls, dot] = STATUS[status] || [status, "bg-slate-100 text-slate-700 border-slate-300", "bg-slate-400"];
+  const [text, cls, dot] = STATUS[status] || [status, "bg-slate-100 text-slate-700 border-[#CFC8B9]", "bg-slate-400"];
   return (
     <span data-testid={testid || `status-${status}`} className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium ${cls}`}>
       <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
@@ -52,7 +52,7 @@ export const Page = ({ eyebrow, title, sub, actions, children, testid }) => (
   <div data-testid={testid} className="w-full px-4 py-8 sm:px-8 sm:py-10">
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        {eyebrow && <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-700">{eyebrow}</p>}
+        {eyebrow && <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#13306B]">{eyebrow}</p>}
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{title}</h1>
         {sub && <p className="mt-2 max-w-2xl text-sm text-slate-600">{sub}</p>}
       </div>
@@ -63,9 +63,9 @@ export const Page = ({ eyebrow, title, sub, actions, children, testid }) => (
 );
 
 export const Card = ({ title, right, children, className = "", testid }) => (
-  <section data-testid={testid} className={`rounded-lg border border-slate-200 bg-white ${className}`}>
+  <section data-testid={testid} className={`rounded-lg border border-[#DED8CC] bg-[#FFFDF7] ${className}`}>
     {(title || right) && (
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E1D6] px-5 py-3">
         <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
         {right}
       </header>
@@ -75,7 +75,7 @@ export const Card = ({ title, right, children, className = "", testid }) => (
 );
 
 export const Empty = ({ children }) => (
-  <div data-testid="empty-state" className="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-12 text-center text-sm text-slate-500">{children}</div>
+  <div data-testid="empty-state" className="rounded-lg border border-dashed border-[#CFC8B9] bg-[#FFFDF7] px-6 py-12 text-center text-sm text-slate-500">{children}</div>
 );
 
 export const Field = ({ label: l, hint, children, className = "" }) => (
@@ -86,7 +86,7 @@ export const Field = ({ label: l, hint, children, className = "" }) => (
   </label>
 );
 
-export const inputCls = "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition-colors focus:border-blue-600 focus:ring-1 focus:ring-blue-600";
+export const inputCls = "w-full rounded-md border border-[#CFC8B9] bg-[#FFFDF7] px-3 py-2 text-sm text-slate-900 outline-none transition-colors focus:border-[#0B1B3C] focus:ring-1 focus:ring-[#0B1B3C]";
 
 export const Sel = ({ value, onChange, options, placeholder, testid, className = "" }) => (
   <select data-testid={testid} value={value || ""} onChange={(e) => onChange(e.target.value)} className={`${inputCls} ${className}`}>
@@ -108,12 +108,12 @@ export const Modal = ({ open, onClose, title, desc, children, wide, testid }) =>
 );
 
 export const Table = ({ head, children, testid }) => (
-  <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+  <div className="overflow-x-auto rounded-lg border border-[#DED8CC] bg-[#FFFDF7]">
     <table data-testid={testid} className="w-full min-w-[640px] text-left text-sm">
-      <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+      <thead className="border-b border-[#DED8CC] bg-[#F3EFE7] text-xs uppercase tracking-wide text-slate-500">
         <tr>{head.map((h) => <th key={h} className="px-4 py-3 font-semibold">{h}</th>)}</tr>
       </thead>
-      <tbody className="divide-y divide-slate-100">{children}</tbody>
+      <tbody className="divide-y divide-[#E6E1D6]">{children}</tbody>
     </table>
   </div>
 );
@@ -128,7 +128,7 @@ export const FileLinks = ({ ids = [], files = {} }) => {
         const f = files[id] || { id, name: "attachment" };
         return (
           <button key={id} type="button" data-testid={`file-download-${id}`} onClick={() => api.download(f).catch((e) => toast.error(e.message))}
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-700">
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#DED8CC] bg-[#F3EFE7] px-2.5 py-1 text-xs text-slate-700 transition-colors hover:border-[#0B1B3C] hover:text-[#13306B]">
             <Download className="h-3 w-3" />{f.name}
           </button>
         );
@@ -161,7 +161,7 @@ export const FilePicker = ({ campaignId, value, onChange, testid = "file-input" 
       </Button>
       <div className="mt-2 flex flex-wrap gap-2">
         {value.map((f) => (
-          <span key={f.id} className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-xs">
+          <span key={f.id} className="inline-flex items-center gap-1 rounded-md border border-[#DED8CC] bg-[#F3EFE7] px-2 py-1 text-xs">
             {f.name}
             <button type="button" aria-label="Remove file" onClick={() => onChange(value.filter((x) => x.id !== f.id))}><X className="h-3 w-3" /></button>
           </span>

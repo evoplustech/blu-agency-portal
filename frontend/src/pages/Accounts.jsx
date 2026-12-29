@@ -67,7 +67,7 @@ export default function Accounts() {
   return (
     <Page testid="view-accounts" eyebrow="Publishing accounts" title="Creator accounts"
       sub="Agencies manage public accounts on behalf of creators. No creator logs in and no social password is stored."
-      actions={canPropose && <Button data-testid="account-new-button" className="bg-blue-800 hover:bg-blue-900" onClick={openNew}><Plus className="mr-1.5 h-4 w-4" />Propose account</Button>}>
+      actions={canPropose && <Button data-testid="account-new-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" onClick={openNew}><Plus className="mr-1.5 h-4 w-4" />Propose account</Button>}>
       <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Sel testid="accounts-filter-campaign" value={filters.campaign_id} onChange={(v) => setFilter("campaign_id", v)} placeholder="All campaigns" options={(campaigns || []).map((c) => [c.id, c.title])} />
         {canDecide && <Sel testid="accounts-filter-agency" value={filters.agency_id} onChange={(v) => setFilter("agency_id", v)} placeholder="All agencies" options={(agencies || []).map((a) => [a.id, a.name])} />}
@@ -81,10 +81,10 @@ export default function Accounts() {
               <td className={td}>
                 <p className="font-medium text-slate-900">{a.public_name}</p>
                 <p className="font-mono text-xs text-slate-500">{a.handle || a.identifier}</p>
-                {a.private_channel && <span className="mt-1 inline-block rounded border border-slate-300 bg-slate-50 px-1.5 text-[11px] text-slate-600">Private channel</span>}
+                {a.private_channel && <span className="mt-1 inline-block rounded border border-[#CFC8B9] bg-[#F3EFE7] px-1.5 text-[11px] text-slate-600">Private channel</span>}
                 {a.repeated_across_agencies && <Flag testid={`account-duplicate-${a.id}`}><AlertTriangle className="mr-1 inline h-3 w-3" />Also proposed by another agency</Flag>}
               </td>
-              <td className={td}>{a.platform}{a.profile_url && <a href={a.profile_url} target="_blank" rel="noreferrer" className="ml-1 text-xs text-blue-700 hover:underline">profile</a>}</td>
+              <td className={td}>{a.platform}{a.profile_url && <a href={a.profile_url} target="_blank" rel="noreferrer" className="ml-1 text-xs text-[#13306B] hover:underline">profile</a>}</td>
               <td className={`${td} text-xs text-slate-600`}>{a.campaign_title}</td>
               <td className={`${td} text-xs text-slate-600`}>{canDecide ? a.agency_name : `${a.followers ?? "—"} followers`}</td>
               <td className={td}><StatusBadge status={a.status} /><p className="mt-1 font-mono text-[11px] text-slate-400">identity v{a.identity_version}</p></td>
@@ -132,7 +132,7 @@ export default function Accounts() {
           <Field label="Authority note"><input data-testid="account-authority-note-input" className={inputCls} value={form.authority_note} onChange={set("authority_note")} /></Field>
           <label className="flex items-start gap-2 text-sm"><input data-testid="account-authority-checkbox" type="checkbox" checked={form.authority_declared} onChange={(e) => setForm({ ...form, authority_declared: e.target.checked })} />
             <span>I confirm this agency is authorised to publish on this profile. BluBridge approval is a separate decision.</span></label>
-          <Button data-testid="account-save-button" className="bg-blue-800 hover:bg-blue-900" disabled={!form.campaign_id || !form.public_name.trim() || !form.platform.trim()} onClick={save}>{editing ? "Save changes" : "Submit for review"}</Button>
+          <Button data-testid="account-save-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" disabled={!form.campaign_id || !form.public_name.trim() || !form.platform.trim()} onClick={save}>{editing ? "Save changes" : "Submit for review"}</Button>
         </div>
       </Modal>
 
@@ -148,9 +148,9 @@ export default function Accounts() {
                   <div key={k}><dt className="text-xs text-slate-500">{k}</dt><dd className="text-slate-900">{v || "—"}</dd></div>
                 ))}
               </dl>
-              {!!decide.prior_posts?.length && <ul className="mt-3 space-y-1 text-xs">{decide.prior_posts.map((l) => <li key={l}><a href={l} target="_blank" rel="noreferrer" className="text-blue-700 hover:underline">{l}</a></li>)}</ul>}
+              {!!decide.prior_posts?.length && <ul className="mt-3 space-y-1 text-xs">{decide.prior_posts.map((l) => <li key={l}><a href={l} target="_blank" rel="noreferrer" className="text-[#13306B] hover:underline">{l}</a></li>)}</ul>}
               {!!decide.history?.length && (
-                <ol data-testid="account-history" className="mt-4 space-y-1 border-t border-slate-100 pt-3 text-xs text-slate-600">
+                <ol data-testid="account-history" className="mt-4 space-y-1 border-t border-[#E6E1D6] pt-3 text-xs text-slate-600">
                   {decide.history.map((h, i) => <li key={i}><Mono>{h.event}</Mono> {h.by} · {fmt(h.at)} {h.reason}</li>)}
                 </ol>
               )}
@@ -158,7 +158,7 @@ export default function Accounts() {
             <Field label="Decision"><Sel testid="account-decision-select" value={decision} onChange={setDecision}
               options={[["approve", "Approve this account"], ["request_replacement", "Request a replacement account"], ["reject", "Reject"]]} /></Field>
             <Field label="Reason" hint="Required unless you approve."><textarea data-testid="account-decision-reason" rows={2} className={inputCls} value={reason} onChange={(e) => setReason(e.target.value)} /></Field>
-            <Button data-testid="account-decision-submit" className="bg-blue-800 hover:bg-blue-900" onClick={sendDecision}><ShieldCheck className="mr-1.5 h-4 w-4" />Record decision</Button>
+            <Button data-testid="account-decision-submit" className="bg-[#0B1B3C] hover:bg-[#15295A]" onClick={sendDecision}><ShieldCheck className="mr-1.5 h-4 w-4" />Record decision</Button>
           </div>
         )}
       </Modal>

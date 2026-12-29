@@ -20,10 +20,10 @@ export default function SlotsPage({ testid, eyebrow, title, sub, defaults, statu
       <div className="mb-4 flex flex-wrap gap-1">
         {chips.map(([v, labelText]) => (
           <button key={v} data-testid={`slot-filter-${v}`} onClick={() => update({ status: v })}
-            className={`rounded-full px-3 py-1 text-xs font-medium capitalize transition-colors ${status === v ? "bg-slate-900 text-white" : "bg-white text-slate-600 hover:bg-slate-100"}`}>{labelText}</button>
+            className={`rounded-full px-3 py-1 text-xs font-medium capitalize transition-colors ${status === v ? "bg-slate-900 text-white" : "bg-[#FFFDF7] text-slate-600 hover:bg-slate-100"}`}>{labelText}</button>
         ))}
         <button data-testid="slot-filter-overdue" onClick={() => update({ overdue: String(!overdue) })}
-          className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${overdue ? "bg-rose-700 text-white" : "bg-white text-slate-600 hover:bg-slate-100"}`}>Overdue only</button>
+          className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${overdue ? "bg-rose-700 text-white" : "bg-[#FFFDF7] text-slate-600 hover:bg-slate-100"}`}>Overdue only</button>
       </div>
       <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <Sel testid="slots-filter-campaign" value={campaign_id} onChange={(v) => update({ campaign_id: v })} placeholder="All campaigns" options={(campaigns || []).map((c) => [c.id, c.title])} />
@@ -43,7 +43,7 @@ export default function SlotsPage({ testid, eyebrow, title, sub, defaults, statu
               <td className={td}>
                 {s.publication ? (
                   <>
-                    {s.publication.live_url ? <a href={s.publication.live_url} target="_blank" rel="noreferrer" className="text-xs text-blue-700 hover:underline">live link</a> : <span className="text-xs text-slate-600">{s.publication.evidence_ref}</span>}
+                    {s.publication.live_url ? <a href={s.publication.live_url} target="_blank" rel="noreferrer" className="text-xs text-[#13306B] hover:underline">live link</a> : <span className="text-xs text-slate-600">{s.publication.evidence_ref}</span>}
                     <div className="mt-1 flex flex-wrap gap-1">
                       {(s.publication.flags || []).map((f) => <Flag key={f} testid={`slot-flag-${f}`}>{f.replace(/_/g, " ")}</Flag>)}
                       {(s.publication.reviewer_flags || []).map((f) => <Flag key={f}>{f.replace(/_/g, " ")}</Flag>)}
@@ -52,7 +52,7 @@ export default function SlotsPage({ testid, eyebrow, title, sub, defaults, statu
                 ) : <span className="text-xs text-slate-400">—</span>}
               </td>
               <td className={`${td} font-mono text-xs ${s.overdue ? "text-rose-700" : "text-slate-500"}`}>{fmt(s.due_at, s.timezone)}</td>
-              <td className={td}><Link data-testid={`slot-open-${s.id}`} to={`/slots/${s.id}`} className="text-sm font-medium text-blue-800 hover:underline">Open</Link></td>
+              <td className={td}><Link data-testid={`slot-open-${s.id}`} to={`/slots/${s.id}`} className="text-sm font-medium text-[#0B1B3C] hover:underline">Open</Link></td>
             </tr>
           ))}
         </Table>
