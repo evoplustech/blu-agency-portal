@@ -1,0 +1,266 @@
+{
+  "project_title": "BLUBRIDGE | AGENCY PUBLISHING AND APPROVAL PORTAL",
+  "app_type": "saas_dashboard",
+  "design_archetype": "SWISS & HIGH-CONTRAST / DEEP BLUE PRECISION (Command Center)",
+  "emotional_tone": "Authoritative, clinical precision, high trust, institutional research verification, zero visual clutter",
+  "theme_strategy": {
+    "default_mode": "light",
+    "support_toggle": true,
+    "rationale": "Research verification, legal publishing review, and compliance auditing demand maximum legibility and reduced ocular fatigue in daylight, with dark mode toggle for nighttime command shifts."
+  },
+  "typography": {
+    "font_family_pairing": {
+      "headings": "Cabinet Grotesk / Outfit / Plus Jakarta Sans (BANNED: Inter, Roboto, Open Sans for headings)",
+      "data_and_code": "JetBrains Mono / Source Code Pro for IDs, slots, timestamps, hashes, versions, JSON diffs",
+      "body": "Plus Jakarta Sans / IBM Plex Sans (14px base, tracking-normal, leading-relaxed)"
+    },
+    "hierarchy": {
+      "h1": "text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 dark:text-slate-50",
+      "h2": "text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100",
+      "h3": "text-xl sm:text-2xl font-semibold tracking-tight text-slate-800 dark:text-slate-200",
+      "h4": "text-base sm:text-lg font-medium text-slate-800 dark:text-slate-200",
+      "body": "text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300",
+      "eyebrow_overline": "text-xs font-mono font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400",
+      "data_metrics": "text-2xl sm:text-3xl font-bold tracking-tight font-mono text-slate-900 dark:text-white"
+    }
+  },
+  "colors": {
+    "palette_name": "Cobalt Blue & Carbon Precision",
+    "primary": {
+      "cobalt_blue": "#1E40AF",
+      "cobalt_dark": "#1E3A8A",
+      "cobalt_light": "#3B82F6",
+      "accent_action": "#2563EB"
+    },
+    "neutrals": {
+      "bg_light": "#F8FAFC",
+      "bg_card_light": "#FFFFFF",
+      "border_light": "#E2E8F0",
+      "border_subtle": "#F1F5F9",
+      "text_main": "#0F172A",
+      "text_muted": "#64748B",
+      "bg_dark": "#0B0F17",
+      "bg_card_dark": "#111827",
+      "border_dark": "#1F2937",
+      "text_dark_main": "#F8FAFC",
+      "text_dark_muted": "#94A3B8"
+    },
+    "status_colors": {
+      "awaiting_submission": {
+        "badge_bg": "bg-slate-100 dark:bg-slate-800/80",
+        "badge_text": "text-slate-700 dark:text-slate-300",
+        "border": "border-slate-300 dark:border-slate-700",
+        "dot": "bg-slate-400"
+      },
+      "in_review": {
+        "badge_bg": "bg-amber-50 dark:bg-amber-950/40",
+        "badge_text": "text-amber-800 dark:text-amber-300",
+        "border": "border-amber-300 dark:border-amber-800",
+        "dot": "bg-amber-500 animate-pulse"
+      },
+      "changes_requested": {
+        "badge_bg": "bg-orange-50 dark:bg-orange-950/40",
+        "badge_text": "text-orange-800 dark:text-orange-300",
+        "border": "border-orange-300 dark:border-orange-800",
+        "dot": "bg-orange-500"
+      },
+      "approved": {
+        "badge_bg": "bg-blue-50 dark:bg-blue-950/40",
+        "badge_text": "text-blue-800 dark:text-blue-300",
+        "border": "border-blue-300 dark:border-blue-800",
+        "dot": "bg-blue-600"
+      },
+      "published_awaiting_verification": {
+        "badge_bg": "bg-indigo-50 dark:bg-indigo-950/40",
+        "badge_text": "text-indigo-800 dark:text-indigo-300",
+        "border": "border-indigo-300 dark:border-indigo-800",
+        "dot": "bg-indigo-500 animate-ping"
+      },
+      "issue_raised": {
+        "badge_bg": "bg-rose-50 dark:bg-rose-950/40",
+        "badge_text": "text-rose-800 dark:text-rose-300",
+        "border": "border-rose-300 dark:border-rose-800",
+        "dot": "bg-rose-600"
+      },
+      "verified": {
+        "badge_bg": "bg-emerald-50 dark:bg-emerald-950/40",
+        "badge_text": "text-emerald-800 dark:text-emerald-300",
+        "border": "border-emerald-300 dark:border-emerald-800",
+        "dot": "bg-emerald-600"
+      }
+    },
+    "forbidden_colors": [
+      "#7351B7 (forbidden purple for AI)",
+      "#1B93A4 (forbidden teal green/blue for dashboards)"
+    ]
+  },
+  "layout_and_grid": {
+    "shell": "Full height responsive SaaS layout with persistent Left Navigation (collapsible on mobile), Top Command Header with active role switcher (BluBridge Owner / BluBridge Reviewer / Agency Coordinator), IST Live Clock indicator, and Toast alerts container.",
+    "dashboard_grid": "MODE B High Density Bento Grid. 6 primary interactive stat tiles (Pending Accounts, Drafts in Review, Approved Posts Awaiting Publication, Reported Posts Awaiting Verification, Verified Items, Overdue Work) linking directly with active filter state to destination lists.",
+    "approvals_screen": "Side-by-side split screen review (50/50 desktop, stacked tabbed mobile): Left pane shows Full Draft/Thread with live platform preview (X/Twitter thread layout, LinkedIn card, Substack paper preview) and version history switcher. Right pane shows Research Source Data specs, Model-Training research update dataset snippet, inline comment feed with timestamp, and actionable Decision Dock (Approve Account / Approve Content / Request Edits / Reject).",
+    "publications_screen": "Comparison ledger: Left side displays approved copy; Right side displays agency-submitted live publication evidence (live URL, screenshot preview, engagement metrics, timestamp). Action buttons: [Verify Delivery], [Request More Proof], [Report Issue]. Top right features [Export CSV] trigger.",
+    "agency_workspace": "Coordinator cockpit: Account manager tab, draft builder, proof submission uploader, metrics tracker, and full CSV Import modal with drag-and-drop, interactive table preview with row-level validation errors highlighted in rose-50."
+  },
+  "seven_views_specification": {
+    "view_1_dashboard": {
+      "route": "/dashboard",
+      "test_id": "view-dashboard",
+      "key_elements": [
+        "6 interactive stat cards with count, trend, overdue counter, and click-through filter navigation",
+        "Urgent SLA Action items table with time-remaining countdown badges (IST default)",
+        "Campaign publishing pipeline progression bar chart (using Recharts)",
+        "Recent audit trail stream with user badges"
+      ]
+    },
+    "view_2_agencies": {
+      "route": "/agencies",
+      "test_id": "view-agencies",
+      "key_elements": [
+        "Invite agency modal (email, agency name, assigned campaigns, default commission tier)",
+        "Filterable table with tabs: All, Pending, Accepted, Expired, Revoked",
+        "Agency row action menu (Resend Invite, Revoke, View Profile, Open Conversation)",
+        "Coordinator contact cards and active creator count per agency"
+      ]
+    },
+    "view_3_campaigns": {
+      "route": "/campaigns",
+      "test_id": "view-campaigns",
+      "key_elements": [
+        "Campaign selector & create campaign drawer",
+        "Numbered publication slots (e.g. Slot #1 through #12) with status badges and assigned agencies",
+        "Source Updates repository for model-training research data (versioned: v1.0, v1.1-hotfix, v2.0-clean with schema download & diff viewer)",
+        "Deadlines display with IST default time zone banner (Indian Standard Time UTC+05:30) with toggle for local time"
+      ]
+    },
+    "view_4_creator_accounts": {
+      "route": "/creators",
+      "test_id": "view-creators",
+      "key_elements": [
+        "Creator account submission directory with platform badges (X, LinkedIn, Substack, YouTube, Medium)",
+        "Filter bar: Platform, Niche (LLM Research, Robotics, Bio-Informatics, FinTech Data), Status, Minimum Followers",
+        "Decision history modal displaying past approvals, strikes, notes, and agency origin",
+        "Fast-action [Approve Profile] / [Request Profile Verification] buttons"
+      ]
+    },
+    "view_5_approvals": {
+      "route": "/approvals",
+      "test_id": "view-approvals",
+      "key_elements": [
+        "Item queue drawer with search & filter by status (In review, Changes requested)",
+        "Side-by-side workspace: Profile bio & destination metadata + Draft text with formatted markdown & thread preview",
+        "Source research data verification block with citations and dataset match validator",
+        "Revision history timeline with diff comparison and agency comments side-by-side",
+        "Decision bar: [Approve Account], [Approve Content], [Request Edits] (opens modal with comment), [Reject]"
+      ]
+    },
+    "view_6_publications": {
+      "route": "/publications",
+      "test_id": "view-publications",
+      "key_elements": [
+        "Side-by-side comparison: Approved Copy vs Reported Evidence (live URL, archive link, screenshot)",
+        "Evidence metrics card: Recorded impressions, engagement rate, archive snapshot timestamp",
+        "Actions: [Verify Delivery] (moves to Verified), [Request More Proof], [Report Issue] (moves to Issue raised)",
+        "CSV Export button with full delivery confirmation log download"
+      ]
+    },
+    "view_7_agency_workspace": {
+      "route": "/workspace",
+      "test_id": "view-agency-workspace",
+      "key_elements": [
+        "Coordinator tabs: Manage Accounts, Draft Queue, Proof Submissions, Performance Metrics",
+        "CSV Bulk Import module with download template, file upload dropzone, real-time table preview with row-level validation errors (e.g. Invalid handle format, Missing slot ID, Word count limit exceeded)",
+        "Submit draft with slot assignment and attach research citation confirmation checkbox"
+      ]
+    },
+    "auxiliary_views": {
+      "settings": {
+        "route": "/settings",
+        "test_id": "view-settings",
+        "features": [
+          "Owner Management (Role permissions: Owner, Reviewer, Coordinator)",
+          "Audit trail log table with searchable event logs and IP/timestamp metadata",
+          "Notification preferences and default timezone selector (defaulting to Asia/Kolkata IST)"
+        ]
+      },
+      "conversation_drawer": {
+        "test_id": "drawer-conversation",
+        "features": [
+          "Private per-campaign-agency chat thread",
+          "File/screenshot attachment preview",
+          "Mention tagging (@AgencyCoordinator, @BluBridgeReviewer)",
+          "Read receipts and timestamp in IST"
+        ]
+      },
+      "alerts_center": {
+        "test_id": "popover-alerts",
+        "features": [
+          "In-app notification center for pending reviews, urgent deadlines (<12h in IST), rejected proofs, and agency messages"
+        ]
+      },
+      "auth_modal_or_view": {
+        "test_id": "auth-container",
+        "features": [
+          "Email + Password sign in",
+          "Sign in with Google button (styled with official Google SVG)",
+          "Role pre-selection pill (BluBridge Owner / Reviewer / Agency Coordinator for instant testing)"
+        ]
+      }
+    }
+  },
+  "visual_enhancers": {
+    "surfaces": "Subtle borders (border-slate-200 dark:border-slate-800), backdrop-blur-md for top headers and floating filter docks, clean zero-fatigue card styling with no overdone drop-shadows.",
+    "active_state_precision": "1px accent ring or solid left-edge indicator on active review rows",
+    "timezone_clock": "Live IST (Indian Standard Time) indicator pill in the top navbar: e.g. 'IST: 18:30:15 (UTC+5:30)' with green operational pulse",
+    "data_density": "Table padding p-3 to p-4 with mono chips for IDs like 'SLOT-04' and 'CAMP-2026-X1'"
+  },
+  "image_urls": {
+    "avatars": [
+      {
+        "url": "https://images.unsplash.com/photo-1573496130141-209d200cebd8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGF2YXRhcnMlMjB0ZWFtJTIwaGVhZHNob3RzfGVufDB8fHx8MTc5ODUyODQ4NXww&ixlib=rb-4.1.0&q=85",
+        "description": "Executive Director / BluBridge Owner profile avatar",
+        "category": "team_avatars"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1609436132311-e4b0c9370469?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGF2YXRhcnMlMjB0ZWFtJTIwaGVhZHNob3RzfGVufDB8fHx8MTc5ODUyODQ4NXww&ixlib=rb-4.1.0&q=85",
+        "description": "Senior Reviewer avatar",
+        "category": "team_avatars"
+      },
+      {
+        "url": "https://images.pexels.com/photos/29852895/pexels-photo-29852895.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Agency Coordinator profile headshot",
+        "category": "agency_avatars"
+      }
+    ],
+    "research_media": [
+      {
+        "url": "https://images.unsplash.com/photo-1633098096956-afdc8bcc8552?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwyfHxyZXNlYXJjaCUyMGxhYm9yYXRvcnklMjB0ZWNobm9sb2d5JTIwZGF0YSUyMGFic3RyYWN0fGVufDB8fHx8MTc5ODUyODQ4OXww&ixlib=rb-4.1.0&q=85",
+        "description": "Research source visual evidence / dataset map snippet",
+        "category": "research_proof"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1561233835-f937539b95b9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHw0fHxyZXNlYXJjaCUyMGxhYm9yYXRvcnklMjB0ZWNobm9sb2d5JTIwZGF0YSUyMGFic3RyYWN0fGVufDB8fHx8MTc5ODUyODQ4OXww&ixlib=rb-4.1.0&q=85",
+        "description": "Model training neural weights infrastructure audit",
+        "category": "research_proof"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "1. Replace default splash in /app/frontend/src/App.js with full responsive SaaS routing covering all 7 views plus Settings, Conversation Drawer, Alerts Popover, and Sign In modal.",
+    "2. Implement role switcher in top header allowing instant switching between: 'BluBridge Owner', 'BluBridge Reviewer', 'Agency Coordinator' with role-specific permission guards and UI adjustments.",
+    "3. Bind every key metric card on Dashboard to filter state (e.g. clicking 'Pending Accounts' automatically navigates to /creators?status=pending).",
+    "4. In Campaigns view, display numbered slots (Slot #1, Slot #2...) and versioned source updates repository for model-training research data with download and diff view.",
+    "5. Enforce IST default timestamp formatting everywhere with clear badge: 'All deadlines calculated in Indian Standard Time (IST UTC+5:30)'.",
+    "6. Build Side-by-Side Review Screen in Approvals view with live platform draft preview (X thread, LinkedIn, Substack) and comment feed next to action buttons.",
+    "7. Build Evidence Verification in Publications view comparing approved text with reported live proof, verification status selector, and CSV Export.",
+    "8. In Agency Workspace, implement functional CSV import simulation with file drop, table preview, and row error detection.",
+    "9. Add private per-campaign agency conversation drawer accessible from top bar or campaign row.",
+    "10. EVERY interactive element, button, tab, input, and stat tile MUST have a data-testid attribute in kebab-case (e.g. data-testid='dashboard-stat-pending-accounts')."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Avoid AI slop, avoid generic centered layouts, and avoid excessive full screen gradients.",
+    "Never use pure black #000000; use #0B0F17 or #0F172A with slate borders.",
+    "Never use #7351B7 or #1B93A4.",
+    "Ensure high contrast compliance across both light and dark themes.",
+    "Always provide immediate toast feedback with sonner on actions like Approve, Reject, Verify, Export CSV, and Invite Agency."
+  ]
+}
