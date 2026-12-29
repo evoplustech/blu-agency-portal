@@ -1,0 +1,112 @@
+{
+  "flows": [
+    {
+      "flow": "A",
+      "name": "Owner sign-in, dashboard and invitations",
+      "run": "first run",
+      "screens": [
+        "/sign-in",
+        "/",
+        "/agencies",
+        "/settings"
+      ],
+      "requirements": [
+        "R-001",
+        "R-018",
+        "R-020",
+        "R-021",
+        "R-023",
+        "R-115",
+        "R-119",
+        "R-121",
+        "R-123",
+        "R-149"
+      ],
+      "why": "First run; explicitly requested core approval workflow",
+      "status": "failed"
+    },
+    {
+      "flow": "B",
+      "name": "Owner campaign, source release and assignment",
+      "run": "first run",
+      "screens": [
+        "/campaigns",
+        "/campaigns/:id"
+      ],
+      "requirements": [
+        "R-034",
+        "R-036",
+        "R-039",
+        "R-043",
+        "R-045",
+        "R-047",
+        "R-112"
+      ],
+      "why": "First run; explicitly requested core approval workflow",
+      "status": "failed"
+    },
+    {
+      "flow": "C",
+      "name": "Coordinator workspace, account proposal and draft",
+      "run": "first run",
+      "screens": [
+        "/workspace",
+        "/accounts",
+        "/campaigns/:id",
+        "/slots/:id"
+      ],
+      "requirements": [
+        "R-032",
+        "R-049",
+        "R-062",
+        "R-077",
+        "R-104",
+        "R-114",
+        "R-155"
+      ],
+      "why": "First run; explicitly requested core approval workflow",
+      "status": "failed"
+    },
+    {
+      "flow": "D",
+      "name": "Reviewer account and content decisions",
+      "run": "first run",
+      "screens": [
+        "/accounts",
+        "/approvals",
+        "/slots/:id"
+      ],
+      "requirements": [
+        "R-055",
+        "R-068",
+        "R-071",
+        "R-073",
+        "R-075",
+        "R-079",
+        "R-083",
+        "R-149"
+      ],
+      "why": "First run; explicitly requested core approval workflow",
+      "status": "failed"
+    },
+    {
+      "flow": "E",
+      "name": "Owner publication evidence and verification",
+      "run": "first run",
+      "screens": [
+        "/publications",
+        "/slots/:id"
+      ],
+      "requirements": [
+        "R-090",
+        "R-093",
+        "R-096",
+        "R-099",
+        "R-114",
+        "R-149"
+      ],
+      "why": "First run; explicitly requested core approval workflow",
+      "status": "passed"
+    }
+  ]
+}

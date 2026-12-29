@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpm6iibeusc73ft208g",
+ "submitted_at": "2026-12-29T07:38:17Z",
+ "findings": [
+  {
+   "title": "X channel is missing from campaign channel mix",
+   "severity": "HIGH",
+   "screen": "Campaigns \u003e New campaign dialog",
+   "steps": "1. Open Campaigns. 2. Click New campaign. 3. Open Channel mix. 4. Inspect listed controls.",
+   "observed": "The channel picker has no X option and no visible way to enter a custom platform, so the required X + LinkedIn mix cannot be selected through the UI.",
+   "expected": "Step 1 requires creating the campaign with X and LinkedIn channel mix; the form should provide an X channel control or custom channel entry.",
+   "evidence": "Campaign dialog shows channel options only: LinkedIn, Reddit, YouTube, Newsletter, Private channel. No X option or custom-channel input is present."
+  }
+ ],
+ "coverage": "Campaign creation form channel mix inspected before saving; sign-in succeeded and new campaign dialog opened."
+}

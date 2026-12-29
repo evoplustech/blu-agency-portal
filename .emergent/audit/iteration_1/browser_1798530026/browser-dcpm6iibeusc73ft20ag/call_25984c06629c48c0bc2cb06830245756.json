@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpm6iibeusc73ft20ag",
+ "submitted_at": "2026-12-29T07:38:33Z",
+ "findings": [
+  {
+   "title": "Successful account submission leaves populated proposal dialog open",
+   "severity": "MEDIUM",
+   "screen": "Creator accounts (/accounts)",
+   "steps": "1. Open Creator accounts. 2. Propose a publishing account for Flow C with valid public values and authority confirmation. 3. Click Submit for review. 4. Observe the list and dialog.",
+   "observed": "The success-added row is visible behind a still-open, populated proposal dialog; there is no success confirmation in the dialog and the submit control remains active, making duplicate submission possible.",
+   "expected": "A successful account submission should close/reset the proposal form or otherwise clearly indicate completion so the user does not accidentally resubmit the same account.",
+   "evidence": "After clicking 'Submit for review', the accounts list immediately showed 'Flow C Public @flowcpublic ... Flow C coordinator isolated — followers Pending review', but the 'Propose a publishing account' dialog remained open with all submitted values and an active Submit button."
+  }
+ ],
+ "coverage": "Created the required public Flow C account through Creator accounts; row appeared pending review but modal behavior was checked."
+}

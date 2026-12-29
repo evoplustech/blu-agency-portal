@@ -16,6 +16,7 @@ const emptyCampaign = {
 
 function CampaignForm({ initial, agencies, team, onSave, testid }) {
   const [f, setF] = useState(initial);
+  const [custom, setCustom] = useState("");
   const [assign, setAssign] = useState({ agency_id: "", promised_posts: 3 });
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const time = (k) => (e) => setF({ ...f, [k]: e.target.value });
@@ -33,10 +34,15 @@ function CampaignForm({ initial, agencies, team, onSave, testid }) {
       <Field label="Audience and intent"><textarea data-testid="campaign-audience-input" rows={2} className={inputCls} value={f.audience} onChange={set("audience")} /></Field>
       <Field label="Channel mix" hint="Any platform or custom channel can be used; this is guidance for agencies.">
         <div className="flex flex-wrap gap-2">
-          {CHANNELS.map((c) => (
+          {[...CHANNELS, ...f.channel_mix.filter((c) => !CHANNELS.includes(c))].map((c) => (
             <button key={c} type="button" data-testid={`campaign-channel-${c.toLowerCase().replace(/ /g, "-")}`} onClick={() => setF({ ...f, channel_mix: toggle(f.channel_mix, c) })}
               className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${f.channel_mix.includes(c) ? "border-blue-700 bg-blue-50 text-blue-800" : "border-slate-300 bg-white text-slate-600 hover:border-blue-400"}`}>{c}</button>
           ))}
+        </div>
+        <div className="mt-2 flex gap-2">
+          <input data-testid="campaign-custom-channel-input" className={inputCls} placeholder="Add another channel" value={custom} onChange={(e) => setCustom(e.target.value)} />
+          <Button type="button" size="sm" variant="outline" data-testid="campaign-custom-channel-add" disabled={!custom.trim()}
+            onClick={() => { setF({ ...f, channel_mix: [...f.channel_mix, custom.trim()] }); setCustom(""); }}>Add</Button>
         </div>
       </Field>
       <Field label="Timezone"><Sel testid="campaign-timezone-select" value={f.timezone} onChange={(v) => setF({ ...f, timezone: v })} options={TZS} /></Field>

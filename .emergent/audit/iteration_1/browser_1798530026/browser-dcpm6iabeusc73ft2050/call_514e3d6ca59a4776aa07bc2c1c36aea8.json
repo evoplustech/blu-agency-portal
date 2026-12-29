@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpm6iabeusc73ft2050",
+ "submitted_at": "2026-12-29T07:38:25Z",
+ "findings": [
+  {
+   "title": "Drafts in review tile opens an empty list despite count of 2",
+   "severity": "HIGH",
+   "screen": "Dashboard / Approvals filtered list",
+   "steps": "1. Sign in as bbflowa+clerk_test@example.com. 2. On Dashboard click \"2 Drafts in review\". 3. Inspect the resulting Approvals page.",
+   "observed": "The filtered approvals list is empty despite the dashboard tile reporting 2 drafts in review.",
+   "expected": "The Drafts in review tile should open the appropriate filtered list and display two matching rows (or at minimum a list consistent with the tile count).",
+   "evidence": "Dashboard showed link \"2 Drafts in review\" and click navigated to /approvals?status=in_review. Landing page displayed \"Approvals\" with filter \"In Review\" but also \"Nothing here right now.\""
+  }
+ ],
+ "coverage": "Dashboard tile routing; clicked Drafts in review and inspected landing page."
+}

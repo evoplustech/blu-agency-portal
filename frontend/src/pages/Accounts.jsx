@@ -104,7 +104,10 @@ export default function Accounts() {
         <div className="space-y-4">
           <Field label="Campaign"><Sel testid="account-campaign-select" value={form.campaign_id} onChange={(v) => setForm({ ...form, campaign_id: v })} placeholder="Select a brief" options={(campaigns || []).map((c) => [c.id, c.title])} /></Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Platform or channel"><Sel testid="account-platform-select" value={form.platform} onChange={(v) => setForm({ ...form, platform: v })} options={PLATFORMS} /></Field>
+            <Field label="Platform or channel"><Sel testid="account-platform-select" value={PLATFORMS.includes(form.platform) ? form.platform : "Other"} onChange={(v) => setForm({ ...form, platform: v === "Other" ? "" : v })} options={PLATFORMS} /></Field>
+            {!PLATFORMS.slice(0, -1).includes(form.platform) && (
+              <Field label="Custom channel name" hint="Any platform or private community can be named here."><input data-testid="account-custom-platform-input" className={inputCls} value={form.platform === "Other" ? "" : form.platform} onChange={(e) => setForm({ ...form, platform: e.target.value })} /></Field>
+            )}
             <Field label="Public display name"><input data-testid="account-name-input" className={inputCls} value={form.public_name} onChange={set("public_name")} /></Field>
             <Field label="Handle"><input data-testid="account-handle-input" className={inputCls} value={form.handle} onChange={set("handle")} /></Field>
             <Field label="Public profile link" hint="Required for a public account."><input data-testid="account-url-input" className={inputCls} placeholder="https://" value={form.profile_url} onChange={set("profile_url")} /></Field>
@@ -129,7 +132,7 @@ export default function Accounts() {
           <Field label="Authority note"><input data-testid="account-authority-note-input" className={inputCls} value={form.authority_note} onChange={set("authority_note")} /></Field>
           <label className="flex items-start gap-2 text-sm"><input data-testid="account-authority-checkbox" type="checkbox" checked={form.authority_declared} onChange={(e) => setForm({ ...form, authority_declared: e.target.checked })} />
             <span>I confirm this agency is authorised to publish on this profile. BluBridge approval is a separate decision.</span></label>
-          <Button data-testid="account-save-button" className="bg-blue-800 hover:bg-blue-900" disabled={!form.campaign_id || !form.public_name.trim()} onClick={save}>{editing ? "Save changes" : "Submit for review"}</Button>
+          <Button data-testid="account-save-button" className="bg-blue-800 hover:bg-blue-900" disabled={!form.campaign_id || !form.public_name.trim() || !form.platform.trim()} onClick={save}>{editing ? "Save changes" : "Submit for review"}</Button>
         </div>
       </Modal>
 

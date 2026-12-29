@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpm6iibeusc73ft20ag",
+ "submitted_at": "2026-12-29T07:38:18Z",
+ "findings": [
+  {
+   "title": "Flow C brief displays inconsistent BB-1E88 campaign identifier",
+   "severity": "MEDIUM",
+   "screen": "Flow C campaign detail (/campaigns/efa522d0-aa52-4881-8822-0c9a25b31c44)",
+   "steps": "1. Open Briefs. 2. Click 'BB-1020 Active Flow C coordinator isolated'. 3. Read the campaign header and promised post IDs.",
+   "observed": "The Flow C detail page displays the unrelated-looking brief code BB-1E88 above the Flow C title, creating an inconsistent campaign identity.",
+   "expected": "Opening the seeded Flow C brief should consistently identify it as BB-1020 / Flow C coordinator isolated.",
+   "evidence": "On /campaigns/efa522d0-aa52-4881-8822-0c9a25b31c44, visible text shows heading 'BB-1E88' while title is 'Flow C coordinator isolated'; its promised-post slot IDs are BB-1020-S01/S02/S03 and campaign list identified Flow C as BB-1020."
+  }
+ ],
+ "coverage": "Opened Agency workspace, brief list, and seeded Flow C campaign detail as coordinator."
+}

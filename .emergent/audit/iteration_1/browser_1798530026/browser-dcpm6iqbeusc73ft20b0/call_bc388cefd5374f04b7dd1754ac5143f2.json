@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpm6iqbeusc73ft20b0",
+ "submitted_at": "2026-12-29T07:39:01Z",
+ "findings": [
+  {
+   "title": "Approved account review dialog is missing decision history",
+   "severity": "MEDIUM",
+   "screen": "Creator accounts filtered view / Review publishing account dialog",
+   "steps": "1. Open Creator accounts. 2. Filter campaign Flow D review isolated, agency Northlight Media, platform X, status Approved. 3. Open Review for Flow D creator after approving the account from slot BB-3B3D-S02. 4. Inspect the dialog content.",
+   "observed": "Account status is Approved in the table, but the Review publishing account dialog does not expose any decision history, so the account approval history cannot be confirmed.",
+   "expected": "Requirement step 4: return to accounts and confirm account approval and its decision history; the review dialog should show the recorded approval decision history after reload.",
+   "evidence": "After opening Review for the now-approved Flow D creator, dialog text contains only: \"Review publishing account\", \"Flow D creator Platform X @flowdcreator Profile\", current decision select, Reason textbox, and Record decision/Close. No decision history, prior approver, timestamp, or account decision entry is rendered anywhere in the dialog or underlying filtered screen."
+  }
+ ],
+ "coverage": "Flow D step 4: approved account filtered by campaign, agency, platform, and status; opened its Review dialog after approving via slot S02."
+}

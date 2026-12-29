@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpm6iibeusc73ft20ag",
+ "submitted_at": "2026-12-29T07:39:26Z",
+ "findings": [
+  {
+   "title": "Draft attachment picker is hidden and cannot be operated",
+   "severity": "MEDIUM",
+   "screen": "Flow C slot draft submission dialog (/slots/c3c86ce8-7c5a-4307-883e-a8ebbcf3366e)",
+   "steps": "1. Open Flow C slot BB-1020-S01. 2. Click Submit draft. 3. Click Attach file.",
+   "observed": "The Attach file control is not interactable because it is hidden, so a user cannot open the attachment picker or attach any file.",
+   "expected": "The individual attachment picker should be usable by the coordinator to choose a small image/PDF and show the selected filename, or present a visible rejection error for an invalid file.",
+   "evidence": "In the Submit the exact post dialog, ui.state lists [2554] button 'Attach file', but clicking it fails with 'Target hidden'; the associated file control is also [2493] file '(hidden)'."
+  }
+ ],
+ "coverage": "Tested slot conversation persistence and opened draft attachment picker on Flow C slot."
+}

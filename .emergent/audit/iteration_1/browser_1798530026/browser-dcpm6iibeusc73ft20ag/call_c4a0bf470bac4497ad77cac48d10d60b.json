@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpm6iibeusc73ft20ag",
+ "submitted_at": "2026-12-29T07:39:06Z",
+ "findings": [
+  {
+   "title": "Seeded released source is missing from draft source picker",
+   "severity": "HIGH",
+   "screen": "Flow C slot draft submission (/slots/c3c86ce8-7c5a-4307-883e-a8ebbcf3366e)",
+   "steps": "1. Open Agency workspace. 2. Open Flow C slot BB-1020-S01. 3. Click Submit draft. 4. Open Research update used picker.",
+   "observed": "Source picker is empty beyond its placeholder, so the required source cannot be chosen and the draft cannot be submitted with the required source.",
+   "expected": "The seeded released source 'Flow C coordinator isolated source' must be selectable when submitting the Flow C draft.",
+   "evidence": "The Submit the exact post dialog shows select 'Research update used' with only option 'Select a source'; no 'Flow C coordinator isolated source' option is available, although the seeded source is visible on the Flow C brief detail."
+  }
+ ],
+ "coverage": "Opened Flow C awaiting-submission slot BB-1020-S01 and opened Submit the exact post dialog."
+}

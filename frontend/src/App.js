@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, Navigate, useParams, useNavigate, Link } from "react-router-dom";
 import { Show, SignIn, SignUp, useAuth, useClerk } from "@clerk/react";
 import { Toaster } from "@/components/ui/sonner";
+import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import ClerkAuthProvider from "@/components/auth/ClerkAuthProvider";
 import { MeContext, useApi, useGet, fmt } from "@/lib/api";
@@ -116,6 +117,16 @@ function NoAccess({ me, refetch }) {
 }
 
 function Portal() {
+  const { userId } = useAuth();
+  const qc = useQueryClient();
+  const lastUser = useRef(userId);
+  useEffect(() => {
+    // A different signed-in user must never see the previous one's cached records.
+    if (lastUser.current !== userId) {
+      lastUser.current = userId;
+      qc.clear();
+    }
+  }, [userId, qc]);
   const { data: me, refetch, error } = useGet("/me");
   if (error) return <p data-testid="portal-error" className="p-8 text-sm text-rose-700">{error.message} <Link className="underline" to="/sign-in">Sign in again</Link></p>;
   if (!me) return <div data-testid="portal-loading" className="p-8 text-sm text-slate-500">Loading…</div>;

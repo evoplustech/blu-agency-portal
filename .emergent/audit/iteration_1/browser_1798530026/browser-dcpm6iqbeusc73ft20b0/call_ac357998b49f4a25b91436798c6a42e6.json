@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpm6iqbeusc73ft20b0",
+ "submitted_at": "2026-12-29T07:39:16Z",
+ "findings": [
+  {
+   "title": "Everything approvals filter retains Overdue-only constraint",
+   "severity": "MEDIUM",
+   "screen": "Approvals status filter bar",
+   "steps": "1. Open Approvals. 2. Click Changes Requested, then In Review, then Approved. 3. Click Overdue only. 4. Click Everything. 5. Observe URL and table.",
+   "observed": "Everything retains `overdue=true` from the prior Overdue only filter and returns an empty state instead of all approval rows.",
+   "expected": "The Everything status filter should clear all status constraints, including the overdue-only constraint, and show all Flow D slots (S01 Changes requested and S02 Approved).",
+   "evidence": "Click sequence output: Overdue only navigated to `approvals?status=approved\u0026...\u0026overdue=true`; then clicking Everything navigated to `approvals?status=all\u0026...\u0026overdue=true` and rendered \"Nothing here right now.\" The Everything control remained selected while overdue=true persisted."
+  }
+ ],
+ "coverage": "Flow D step 4 and approvals status filters: exercised Changes Requested, In Review, Approved, Overdue only, then Everything."
+}

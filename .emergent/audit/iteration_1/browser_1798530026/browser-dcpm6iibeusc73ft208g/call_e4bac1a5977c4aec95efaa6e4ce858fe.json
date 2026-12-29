@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcpm6iibeusc73ft208g",
+ "submitted_at": "2026-12-29T07:39:55Z",
+ "findings": [
+  {
+   "title": "Saved research attachments do not reopen after reload",
+   "severity": "MEDIUM",
+   "screen": "Campaign detail \u003e Research and model updates \u003e Flow B checkpoint attachments",
+   "steps": "1. Open the Flow B campaign. 2. Create a research update with a PNG and PDF attachment. 3. Save and reload the campaign. 4. Click flow-b-chart.png and flow-b-chart.pdf.",
+   "observed": "Clicking the persisted image and PDF attachment buttons produces no visible response, so the uploaded files cannot be reopened by the user from the campaign detail page.",
+   "expected": "A saved chart image and PDF should reopen from their attachment controls after reload, or otherwise provide a visible file preview/download.",
+   "evidence": "After reload, both attachment controls are rendered as buttons 'flow-b-chart.png' and 'flow-b-chart.pdf'. Clicking each returned '[actions] click ... -\u003e no change'; the campaign page remained unchanged and no preview/download/opening UI appeared."
+  }
+ ],
+ "coverage": "Campaign detail screens and research update attachment flow tested; both uploaded files persisted after reload, then each attachment button was clicked to reopen."
+}

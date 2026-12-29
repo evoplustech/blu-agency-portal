@@ -54,6 +54,7 @@ export default function SlotDetail() {
   const act = useAct();
   const { data } = useGet(`/slots/${id}`);
   const { data: accounts } = useGet(data?.slot ? `/accounts?campaign_id=${data.slot.campaign_id}` : null);
+  const { data: campaignData } = useGet(data?.slot ? `/campaigns/${data.slot.campaign_id}` : null);
   const [draft, setDraft] = useState({ account_id: "", source_update_id: "", destination: "", format: "post", text: "", links: "", disclosure: "", scheduled_at: "" });
   const [dFiles, setDFiles] = useState([]);
   const [compose, setCompose] = useState(false);
@@ -72,7 +73,7 @@ export default function SlotDetail() {
     setDraft((d) => ({
       ...d,
       account_id: d.account_id || current?.account_id || "",
-      source_update_id: d.source_update_id || data.sources.find((s) => !s.superseded)?.id || "",
+      source_update_id: d.source_update_id || (campaignData?.sources || []).find((s) => s.released && !s.superseded)?.id || "",
       text: d.text || (current ? current.parts.join(PART_SEP) : ""),
       links: d.links || (current ? current.links.join("\n") : ""),
       disclosure: d.disclosure || current?.disclosure || "Paid partnership with BluBridge",
@@ -88,8 +89,9 @@ export default function SlotDetail() {
   const canDecide = me.permissions.includes("draft:decide");
   const canReport = me.permissions.includes("publication:report");
   const canVerify = me.permissions.includes("publication:decide");
-  const sources = data.sources.length ? data.sources : [];
-  const releasedSources = (sources.filter((s) => s.released !== false && !s.superseded));
+  const sources = data.sources;
+  // Every released update of the campaign can start a draft, not only the ones already cited.
+  const releasedSources = (campaignData?.sources || []).filter((s) => s.released !== false && !s.superseded);
 
   const submitDraft = async () => {
     const body = {
@@ -104,7 +106,7 @@ export default function SlotDetail() {
   };
   const sendDecision = async () => {
     const body = { decision: decision.decision, reason: decision.reason, approve_account: decision.decision === "approve" && decision.approve_account, account_identity_version: data.account?.identity_version };
-    if (await act(() => api.post(`/drafts/${current.id}/decision`, body), "Decision recorded")) setDecision({ open: false, decision: "approve", reason: "", approve_account: true });
+    if (await act(() => api.post(`/drafts/${decision.draft_id}/decision`, body), "Decision recorded")) setDecision({ open: false, decision: "approve", reason: "", approve_account: true });
   };
   const sendReport = async () => {
     const body = { approved_version: current.version, live_url: report.live_url, published_at: zonedToIso(report.published_at, tz), evidence_file_ids: eFiles.map((f) => f.id), evidence_note: report.evidence_note };
@@ -127,7 +129,7 @@ export default function SlotDetail() {
           {canSubmit && ["awaiting_submission", "in_review", "changes_requested", "approved", "issue_raised"].includes(slot.status) &&
             <Button data-testid="draft-compose-button" className="bg-blue-800 hover:bg-blue-900" onClick={() => setCompose(true)}>{current ? "Submit new version" : "Submit draft"}</Button>}
           {canDecide && slot.status === "in_review" && current &&
-            <Button data-testid="draft-decide-button" className="bg-blue-800 hover:bg-blue-900" onClick={() => setDecision({ open: true, decision: "approve", reason: "", approve_account: data.account?.status !== "approved" })}><ShieldCheck className="mr-1.5 h-4 w-4" />Review content</Button>}
+            <Button data-testid="draft-decide-button" className="bg-blue-800 hover:bg-blue-900" onClick={() => setDecision({ open: true, draft_id: current.id, version: current.version, decision: "approve", reason: "", approve_account: data.account?.status !== "approved" })}><ShieldCheck className="mr-1.5 h-4 w-4" />Review content</Button>}
           {canReport && ["approved", "published_awaiting_verification", "issue_raised"].includes(slot.status) &&
             <Button data-testid="publication-report-button" className="bg-blue-800 hover:bg-blue-900" onClick={() => setReport({ open: true, live_url: pub?.live_url || "", published_at: isoToLocal(pub?.published_at, tz) || isoToLocal(new Date().toISOString(), tz), evidence_note: "" })}><Upload className="mr-1.5 h-4 w-4" />Report publication</Button>}
           {canVerify && pub && slot.status !== "verified" &&
@@ -228,7 +230,7 @@ export default function SlotDetail() {
         </div>
       </Modal>
 
-      <Modal open={decision.open} onClose={() => setDecision({ ...decision, open: false })} title="Content decision"
+      <Modal open={decision.open} onClose={() => setDecision({ ...decision, open: false })} title={`Content decision on v${decision.version || ""}`}
         desc="The decision binds to this exact version, account, source and timing." testid="draft-decision-modal">
         <div className="space-y-4">
           <Field label="Decision"><Sel testid="draft-decision-select" value={decision.decision} onChange={(v) => setDecision({ ...decision, decision: v })}
