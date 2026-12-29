@@ -49,7 +49,7 @@ export const Mono = ({ children, className = "" }) => (
 );
 
 export const Page = ({ eyebrow, title, sub, actions, children, testid }) => (
-  <div data-testid={testid} className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-8 sm:py-10">
+  <div data-testid={testid} className="w-full px-4 py-8 sm:px-8 sm:py-10">
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
         {eyebrow && <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-700">{eyebrow}</p>}
