@@ -7,6 +7,13 @@ import { Page, Card, Table, td, Modal, Field, Sel, inputCls, Empty, StatusBadge,
 import Conversation from "@/components/Conversation";
 
 const TZS = ["Asia/Kolkata", "UTC", "America/New_York", "Europe/London", "Asia/Singapore"];
+const SLOT_ACTION = {
+  awaiting_submission: "Submit draft",
+  changes_requested: "Revise draft",
+  in_review: "View draft",
+  approved: "Report publication",
+  issue_raised: "Resolve issue",
+};
 const CHANNELS = ["X", "LinkedIn", "Reddit", "YouTube", "Newsletter", "Private channel"];
 
 const emptyCampaign = {
@@ -190,7 +197,7 @@ export function CampaignDetail() {
           </Card>
           <Card title="Promised posts" testid="campaign-slots">
             {!slots?.length ? <Empty>No promised posts yet.</Empty> : (
-              <Table testid="campaign-slots-table" head={["Slot", "Agency", "Account", "Status", "Due"]}>
+              <Table testid="campaign-slots-table" head={["Slot", "Agency", "Account", "Status", "Due", ""]}>
                 {slots.map((x) => (
                   <tr key={x.id} data-testid={`slot-row-${x.id}`}>
                     <td className={td}><Link to={`/slots/${x.id}`} className="font-mono text-xs font-semibold text-[#0B1B3C] hover:underline">{x.code}</Link></td>
@@ -198,6 +205,11 @@ export function CampaignDetail() {
                     <td className={td}>{x.account ? `${x.account.public_name} · ${x.account.platform}` : "—"}</td>
                     <td className={td}><StatusBadge status={x.status} /></td>
                     <td className={`${td} font-mono text-xs ${x.overdue ? "text-rose-700" : "text-slate-500"}`}>{fmt(x.due_at, tz)}</td>
+                    <td className={td}>
+                      <Button asChild size="sm" className={canWrite ? "" : "bg-[#0B1B3C] hover:bg-[#15295A]"} variant={canWrite ? "outline" : "default"} data-testid={`slot-action-${x.id}`}>
+                        <Link to={`/slots/${x.id}`}>{canWrite ? "Open" : SLOT_ACTION[x.status] || "Open"}</Link>
+                      </Button>
+                    </td>
                   </tr>
                 ))}
               </Table>

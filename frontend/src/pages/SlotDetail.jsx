@@ -95,7 +95,8 @@ export default function SlotDetail() {
 
   const submitDraft = async () => {
     const body = {
-      account_id: draft.account_id, source_update_id: draft.source_update_id, destination: draft.destination,
+      account_id: draft.account_id,
+      source_update_id: draft.source_update_id || null, destination: draft.destination,
       format: draft.format, parts: draft.text.split(PART_SEP).map((x) => x.trim()).filter(Boolean),
       links: draft.links.split("\n").map((x) => x.trim()).filter(Boolean), attachment_ids: dFiles.map((f) => f.id),
       disclosure: draft.disclosure, scheduled_at: draft.scheduled_at ? zonedToIso(draft.scheduled_at, tz) : null,
@@ -214,9 +215,9 @@ export default function SlotDetail() {
         desc="A new version replaces the one in review and needs a fresh decision." testid="draft-modal">
         <div className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Publishing account"><Sel testid="draft-account-select" value={draft.account_id} onChange={(v) => setDraft({ ...draft, account_id: v })} placeholder="Select an account"
+            <Field label="Publishing account" hint={(accounts || []).length ? undefined : "No account yet — propose one under Creator accounts first."}><Sel testid="draft-account-select" value={draft.account_id} onChange={(v) => setDraft({ ...draft, account_id: v })} placeholder="Select an account"
               options={(accounts || []).filter((a) => !["rejected", "replacement_requested"].includes(a.status)).map((a) => [a.id, `${a.public_name} · ${a.platform} (${a.status})`])} /></Field>
-            <Field label="Research update used"><Sel testid="draft-source-select" value={draft.source_update_id} onChange={(v) => setDraft({ ...draft, source_update_id: v })} placeholder="Select a source"
+            <Field label="Research update used" hint="Optional. Leave empty if this post does not cite a BluBridge number."><Sel testid="draft-source-select" value={draft.source_update_id} onChange={(v) => setDraft({ ...draft, source_update_id: v })} placeholder="No research update used"
               options={releasedSources.map((s) => [s.id, `${s.label} ${s.title}`])} /></Field>
             <Field label="Destination" hint="Feed, subreddit, newsletter issue, community."><input data-testid="draft-destination-input" className={inputCls} value={draft.destination} onChange={(e) => setDraft({ ...draft, destination: e.target.value })} /></Field>
             <Field label="Format"><Sel testid="draft-format-select" value={draft.format} onChange={(v) => setDraft({ ...draft, format: v })} options={["post", "thread", "article", "video", "newsletter"]} /></Field>
@@ -226,7 +227,7 @@ export default function SlotDetail() {
           <Field label="Attachments"><FilePicker testid="draft-file" campaignId={slot.campaign_id} value={dFiles} onChange={setDFiles} /></Field>
           <Field label="Disclosure wording"><input data-testid="draft-disclosure-input" className={inputCls} value={draft.disclosure} onChange={(e) => setDraft({ ...draft, disclosure: e.target.value })} /></Field>
           <Field label={`Planned publication time (${tzLabel(tz)})`}><input data-testid="draft-schedule-input" type="datetime-local" className={inputCls} value={draft.scheduled_at} onChange={(e) => setDraft({ ...draft, scheduled_at: e.target.value })} /></Field>
-          <Button data-testid="draft-submit-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" disabled={!draft.account_id || !draft.source_update_id || !draft.text.trim() || !draft.disclosure.trim()} onClick={submitDraft}>Submit for approval</Button>
+          <Button data-testid="draft-submit-button" className="bg-[#0B1B3C] hover:bg-[#15295A]" disabled={!draft.account_id || !draft.text.trim() || !draft.disclosure.trim()} onClick={submitDraft}>Submit for approval</Button>
         </div>
       </Modal>
 

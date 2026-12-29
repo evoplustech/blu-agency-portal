@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { useGet, useMe, fmt } from "@/lib/api";
 import { Page, Card, Empty, StatusBadge, Mono, Table, td } from "@/components/bits";
 
@@ -10,6 +11,16 @@ const GROUPS = [
   ["published_awaiting_verification", "Waiting for BluBridge verification"],
   ["verified", "Verified"],
 ];
+
+const WORK_ACTION = {
+  awaiting_submission: "Submit draft",
+  changes_requested: "Revise draft",
+  approved: "Report publication",
+  issue_raised: "Resolve issue",
+  in_review: "View draft",
+  published_awaiting_verification: "View evidence",
+  verified: "View post",
+};
 
 export default function Workspace() {
   const me = useMe();
@@ -41,7 +52,11 @@ export default function Workspace() {
                     <td className={td}>{s.campaign_title}</td>
                     <td className={td}>{s.account ? `${s.account.public_name} · ${s.account.platform}` : "—"}</td>
                     <td className={`${td} font-mono text-xs ${s.overdue ? "text-rose-700" : "text-slate-500"}`}>{fmt(s.due_at, s.timezone)}</td>
-                    <td className={td}><Link data-testid={`workspace-open-${s.id}`} to={`/slots/${s.id}`} className="text-sm font-medium text-[#0B1B3C] hover:underline">Open</Link></td>
+                    <td className={td}>
+                      <Button asChild size="sm" className="bg-[#0B1B3C] hover:bg-[#15295A]" data-testid={`workspace-open-${s.id}`}>
+                        <Link to={`/slots/${s.id}`}>{WORK_ACTION[s.status] || "Open"}</Link>
+                      </Button>
+                    </td>
                   </tr>
                 ))}
               </Table>
