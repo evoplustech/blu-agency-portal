@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ClerkProvider } from "@clerk/react";
 
 const appearance = {
-  variables: { colorPrimary: "#1E40AF", fontFamily: "'Plus Jakarta Sans', sans-serif", borderRadius: "0.5rem" },
+  variables: { colorPrimary: "#04123A", fontFamily: "'DM Sans', Arimo, sans-serif", borderRadius: "0.5rem" },
 };
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;

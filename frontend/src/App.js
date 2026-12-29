@@ -20,19 +20,75 @@ import Settings from "@/pages/Settings";
 
 const INVITE_KEY = "bb_invite_token";
 
+const BRAND_NAVY = "#04123A";
+
+// Subtle connected-accounts network, drawn once as static SVG (no animation).
+const NetworkBackdrop = () => (
+  <svg aria-hidden="true" viewBox="0 0 600 600" className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.22]" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="bb-glow" cx="30%" cy="35%" r="70%">
+        <stop offset="0%" stopColor="#2563EB" stopOpacity="0.55" />
+        <stop offset="100%" stopColor="#04123A" stopOpacity="0" />
+      </radialGradient>
+    </defs>
+    <rect width="600" height="600" fill="url(#bb-glow)" />
+    <g stroke="#93B4FF" strokeWidth="0.7" strokeOpacity="0.5" fill="none">
+      <path d="M90 140 L230 90 L360 170 L470 120" />
+      <path d="M90 140 L160 280 L230 90" />
+      <path d="M160 280 L300 330 L360 170" />
+      <path d="M300 330 L420 420 L470 120" />
+      <path d="M160 280 L120 450 L280 500" />
+      <path d="M280 500 L420 420" />
+      <path d="M470 120 L540 260 L420 420" />
+    </g>
+    <g fill="#BFD3FF">
+      {[[90, 140, 4], [230, 90, 3], [360, 170, 4.5], [470, 120, 3], [160, 280, 5], [300, 330, 3.5],
+        [420, 420, 4], [120, 450, 3], [280, 500, 4.5], [540, 260, 3]].map(([cx, cy, r]) => (
+        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} fillOpacity="0.85" />
+      ))}
+    </g>
+  </svg>
+);
+
 const AuthFrame = ({ children }) => (
-  <div data-testid="auth-container" className="grid min-h-screen bg-slate-50 lg:grid-cols-[1.1fr_1fr]">
-    <aside className="hidden flex-col justify-between bg-[#0F172A] p-12 text-slate-100 lg:flex">
-      <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">BluBridge</p>
-      <div>
-        <h1 className="text-4xl font-bold tracking-tight">Agency publishing and approval portal</h1>
-        <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
-          Brief agencies, approve the exact account and the exact post, then verify what was published. Access is by invitation only.
-        </p>
+  <div data-testid="auth-container" className="grid min-h-screen bg-white lg:grid-cols-[1.05fr_1fr]">
+    <aside className="relative hidden flex-col overflow-hidden px-14 py-12 text-slate-100 lg:flex" style={{ backgroundColor: BRAND_NAVY }}>
+      <NetworkBackdrop />
+      <img src="/blubridge-logo-white.svg" alt="BluBridge" data-testid="auth-logo-dark" className="relative h-7 w-auto self-start" />
+      <div className="relative mt-auto max-w-lg">
+        <h1 className="text-4xl font-semibold leading-[1.15] tracking-tight text-white xl:text-5xl">Manage your campaigns in one place.</h1>
+        <p className="mt-5 text-base leading-relaxed text-slate-300">Review accounts, approve content, and track published posts from a single dashboard.</p>
       </div>
-      <p className="font-mono text-xs text-slate-400">All deadlines default to IST (UTC+05:30)</p>
     </aside>
-    <main className="flex items-center justify-center px-4 py-10">{children}</main>
+    <main className="flex items-center justify-center px-5 py-12 sm:px-10">{children}</main>
+  </div>
+);
+
+const clerkCard = {
+  elements: {
+    rootBox: "w-full",
+    cardBox: "w-full shadow-none border-0",
+    card: "w-full bg-transparent shadow-none p-0 gap-5",
+    header: "hidden",
+    footer: "bg-transparent",
+    socialButtonsBlockButton: "h-11 rounded-lg border-slate-300 text-[15px] font-medium text-slate-800 hover:bg-slate-50",
+    dividerLine: "bg-slate-200",
+    dividerText: "text-slate-400 text-xs uppercase tracking-widest",
+    formFieldLabel: "text-slate-700 text-sm font-medium",
+    formFieldInput: "h-11 rounded-lg border-slate-300 text-[15px]",
+    formButtonPrimary: "h-11 rounded-lg text-[15px] font-semibold normal-case shadow-sm",
+  },
+};
+
+const SignInPanel = ({ children, testid }) => (
+  <div data-testid={testid} className="w-full max-w-[420px]">
+    <img src="/blubridge-logo.svg" alt="BluBridge" data-testid="auth-logo-light" className="mb-9 h-6 w-auto lg:hidden" />
+    <div className="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-[0_1px_2px_rgba(4,18,58,0.04),0_12px_32px_-12px_rgba(4,18,58,0.18)] sm:p-9">
+      <h2 data-testid="auth-heading" className="text-2xl font-semibold tracking-tight text-slate-900">Welcome to BluBridge</h2>
+      <p data-testid="auth-subheading" className="mt-2 text-sm text-slate-500">Sign in to your account to continue.</p>
+      <div className="mt-7">{children}</div>
+    </div>
+    <p data-testid="auth-invite-note" className="mt-5 text-center text-xs text-slate-400">Access is by invitation only.</p>
   </div>
 );
 
@@ -165,8 +221,8 @@ export default function App() {
       <BrowserRouter>
         <ClerkAuthProvider>
           <Routes>
-            <Route path="/sign-in/*" element={<AuthFrame><SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" withSignUp /></AuthFrame>} />
-            <Route path="/sign-up/*" element={<AuthFrame><SignUp routing="path" path="/sign-up" signInUrl="/sign-in" /></AuthFrame>} />
+            <Route path="/sign-in/*" element={<AuthFrame><SignInPanel testid="sign-in-panel"><SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" withSignUp appearance={clerkCard} /></SignInPanel></AuthFrame>} />
+            <Route path="/sign-up/*" element={<AuthFrame><SignInPanel testid="sign-up-panel"><SignUp routing="path" path="/sign-up" signInUrl="/sign-in" appearance={clerkCard} /></SignInPanel></AuthFrame>} />
             <Route path="/invite/:token" element={<InvitePage />} />
             <Route path="/*" element={<>
               <Show when="signed-in"><Portal /></Show>
