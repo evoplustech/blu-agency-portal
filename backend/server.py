@@ -694,6 +694,12 @@ app.include_router(api)
 app.include_router(workflow_router)
 app.include_router(clerk_router)
 
+
+@app.api_route("/health", methods=["GET", "HEAD"])
+async def health():
+    return Response(status_code=200)
+
+
 # Single-service hosting: serve the built frontend from this app when the build is present.
 BUILD_DIR = Path(os.environ.get("FRONTEND_BUILD_DIR") or (Path(__file__).resolve().parent.parent / "frontend" / "build"))
 if (BUILD_DIR / "index.html").is_file():

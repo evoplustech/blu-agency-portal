@@ -22,6 +22,11 @@ Standing rules from the user:
 - Default timezone IST (Asia/Kolkata); all stored times are UTC.
 - Brand look: navy #04123A, sand #E8E4DC, ivory #FFFDF7 surfaces, 'DM Sans' globally, official BluBridge SVG logo.
 
+## Standing rules (must survive every future change)
+- `backend/server.py` MUST always keep this route, registered before the SPA catch-all:
+  `@app.api_route("/health", methods=["GET", "HEAD"])` returning `Response(status_code=200)`.
+  It is the deployment health check; never remove or rename it.
+
 ## Architecture
 - Backend `/app/backend`: `server.py` (identity, invitations, campaigns, sources, files, messages, alerts, audit),
   `workflow.py` (accounts, slots, drafts, decisions, publications, dashboard), `core.py` (db, principal, PERMS,
