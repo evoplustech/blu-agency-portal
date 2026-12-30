@@ -1,0 +1,11 @@
+**/.env
+**/.env.*
+**/__pycache__
+**/*.pyc
+.git
+.emergent
+memory
+tests
+test_reports
+frontend/node_modules
+frontend/build

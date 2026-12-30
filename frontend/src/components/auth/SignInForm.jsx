@@ -49,6 +49,9 @@ export default function SignInForm() {
       await signIn.prepareFirstFactor({ strategy: "email_code", emailAddressId: first.emailAddressId });
       setCodeKind("first");
       setNote(`We emailed a six-digit code to ${identifier}.`);
+    } else if (["needs_second_factor", "needs_client_trust"].includes(res.status)) {
+      setError("This account needs its authenticator app to finish signing in. Use Continue with Google, or contact BluBridge.");
+      return;
     } else {
       setError("Email code sign-in is switched off for this workspace. Use your password, 'Forgot or set password', or Continue with Google.");
       return;
@@ -87,7 +90,8 @@ export default function SignInForm() {
     const res = codeKind === "second"
       ? await signIn.attemptSecondFactor({ strategy, code: code.trim() })
       : await signIn.attemptFirstFactor({ strategy, code: code.trim() });
-    if (!(await finish(res))) setError("That code did not complete the sign-in. Request a new one.");
+    // A correct code can still leave another required step (new device, second factor): continue it.
+    if (!(await finish(res))) await askForCode(res);
   });
 
   const startReset = () => run(async () => {

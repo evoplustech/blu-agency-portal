@@ -1,8 +1,9 @@
 # Single web service: build the React frontend, then serve it from FastAPI.
 FROM node:20-bookworm-slim AS web
 WORKDIR /web
-COPY frontend/package.json frontend/yarn.lock ./
-RUN yarn install --frozen-lockfile
+COPY frontend/package.json ./
+COPY frontend/yarn.loc[k] ./
+RUN yarn install --network-timeout 600000
 COPY frontend/ ./
 ARG REACT_APP_BACKEND_URL=""
 ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL

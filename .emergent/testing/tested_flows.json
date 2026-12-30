@@ -28,22 +28,25 @@
     {
       "flow": "B",
       "name": "Owner campaign, source release and assignment",
-      "run": "first run",
+      "run": "2a0c618ffdf06e71b01ec791a24b13e1f98f778a",
       "screens": [
+        "/",
+        "/agencies",
         "/campaigns",
-        "/campaigns/:id"
+        "/campaigns/:id",
+        "/accounts",
+        "/approvals",
+        "/publications",
+        "/settings"
       ],
       "requirements": [
         "R-034",
         "R-036",
-        "R-039",
-        "R-043",
-        "R-045",
-        "R-047",
-        "R-112"
+        "R-230",
+        "R-232"
       ],
-      "why": "First run; explicitly requested core approval workflow",
-      "status": "failed"
+      "why": "Single-service hosting and database migration regression",
+      "status": "not finished"
     },
     {
       "flow": "C",
@@ -191,22 +194,20 @@
     {
       "flow": "J",
       "name": "Sign-in and dashboard filtered lists",
-      "run": "4face43f14107456d1243ce62cce3a3dcf59c95a",
+      "run": "2a0c618ffdf06e71b01ec791a24b13e1f98f778a",
       "screens": [
         "/sign-in",
-        "/",
-        "/approvals",
-        "/publications"
+        "/"
       ],
       "requirements": [
         "R-001",
-        "R-170",
-        "R-173",
-        "R-178",
-        "R-179"
+        "R-005",
+        "R-217",
+        "R-219",
+        "R-223"
       ],
-      "why": "Sign-in and shared navigation and filter styling changed",
-      "status": "failed"
+      "why": "Custom Clerk sign-in and shared bootstrap changed",
+      "status": "passed"
     },
     {
       "flow": "K",
@@ -235,27 +236,25 @@
     {
       "flow": "L",
       "name": "Ownership invitation reauthentication resend and cancel",
-      "run": "7500fc26aba330cc83737d8a7ef00d8737b2b36e",
+      "run": "2a0c618ffdf06e71b01ec791a24b13e1f98f778a",
       "screens": [
         "/settings",
         "/invite/:token"
       ],
       "requirements": [
-        "R-015",
         "R-193",
         "R-197",
         "R-198",
         "R-199",
-        "R-211",
-        "R-212"
+        "R-211"
       ],
-      "why": "New secure invitation lifecycle and error handling",
-      "status": "failed"
+      "why": "Ownership dialog and invitation status changed",
+      "status": "not finished"
     },
     {
       "flow": "M",
       "name": "Fresh campaign to draft approval and verified publication",
-      "run": "7500fc26aba330cc83737d8a7ef00d8737b2b36e",
+      "run": "2a0c618ffdf06e71b01ec791a24b13e1f98f778a",
       "screens": [
         "/campaigns",
         "/workspace",
@@ -266,20 +265,16 @@
       ],
       "requirements": [
         "R-034",
-        "R-043",
         "R-055",
         "R-068",
         "R-079",
         "R-090",
         "R-096",
         "R-182",
-        "R-183",
-        "R-184",
-        "R-185",
-        "R-210"
+        "R-184"
       ],
-      "why": "Explicitly requested full approval loop and changed draft actions",
-      "status": "failed"
+      "why": "Explicit core-loop regression after hosting change",
+      "status": "not finished"
     },
     {
       "flow": "N",
