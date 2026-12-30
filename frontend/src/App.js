@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, Navigate, useParams, useNavigate, Link } from "react-router-dom";
-import { Show, SignIn, SignUp, useAuth, useClerk } from "@clerk/react";
+import { Show, SignUp, AuthenticateWithRedirectCallback, useAuth, useClerk } from "@clerk/react";
 import { Toaster } from "@/components/ui/sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import ClerkAuthProvider from "@/components/auth/ClerkAuthProvider";
+import SignInForm from "@/components/auth/SignInForm";
 import { MeContext, useApi, useGet, fmt } from "@/lib/api";
 import { inputCls } from "@/components/bits";
 import Shell from "@/components/Shell";
@@ -256,7 +257,8 @@ export default function App() {
       <BrowserRouter>
         <ClerkAuthProvider>
           <Routes>
-            <Route path="/sign-in/*" element={<AuthFrame><SignInPanel testid="sign-in-panel"><SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" withSignUp appearance={clerkCard} /></SignInPanel></AuthFrame>} />
+            <Route path="/sign-in/sso-callback" element={<AuthFrame><SignInPanel testid="sso-callback-panel"><AuthenticateWithRedirectCallback signInFallbackRedirectUrl="/" signUpFallbackRedirectUrl="/" /><p className="text-sm text-slate-500">Finishing sign-in…</p></SignInPanel></AuthFrame>} />
+            <Route path="/sign-in/*" element={<AuthFrame><SignInPanel testid="sign-in-panel"><SignInForm /></SignInPanel></AuthFrame>} />
             <Route path="/sign-up/*" element={<AuthFrame><SignInPanel testid="sign-up-panel"><SignUp routing="path" path="/sign-up" signInUrl="/sign-in" appearance={clerkCard} /></SignInPanel></AuthFrame>} />
             <Route path="/invite/:token" element={<InvitePage />} />
             <Route path="/*" element={<>
