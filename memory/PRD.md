@@ -31,6 +31,8 @@ Standing rules from the user:
 - Frontend `/app/frontend/src`: `App.js` (routes, login page, invite accept), `components/Shell.jsx`, `bits.jsx`,
   `Conversation.jsx`, pages `Dashboard`, `Agencies`, `Campaigns` (+ CampaignDetail), `Accounts`, `SlotsPage`
   (Approvals + Publications), `SlotDetail`, `Workspace`, `Settings`.
+- Database: MongoDB Atlas cluster0.fjxsqfa.mongodb.net, database `agency_db` (from MONGO_URL/DB_NAME, switched 30 Dec 2026;
+  the earlier local `test_database` still holds the phase-1 working records and is no longer read by the app).
 - Collections: users, orgs, invitations, campaigns, assignments, slots, source_updates, accounts, drafts,
   publications, messages, alerts, audit, files.
 - Slot statuses: awaiting_submission, in_review, changes_requested, approved,
