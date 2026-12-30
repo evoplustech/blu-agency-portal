@@ -51,9 +51,20 @@ export function useApi() {
   }, [getToken]);
 }
 
+const dropped = (e) => /failed to fetch|network error|load failed|timeout/i.test(String(e?.message || ""));
+
 export function useGet(url, opts = {}) {
   const api = useApi();
-  return useQuery({ queryKey: [url], queryFn: () => api.get(url), enabled: !!url, staleTime: 0, retry: false, ...opts });
+  return useQuery({
+    queryKey: [url],
+    queryFn: () => api.get(url),
+    enabled: !!url,
+    staleTime: 0,
+    // Retry a dropped connection, but never a real refusal (403/404): those must surface at once.
+    retry: (count, e) => count < 2 && dropped(e),
+    retryDelay: 800,
+    ...opts,
+  });
 }
 
 // Runs a change, toasts the outcome and refreshes every list so counts never go stale.
