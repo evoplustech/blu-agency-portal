@@ -4,6 +4,7 @@ import os
 import secrets
 from contextlib import suppress
 from datetime import timedelta
+from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter, Depends, FastAPI, File, Form, HTTPException, Request, Response, UploadFile
@@ -11,6 +12,8 @@ from pydantic import BaseModel, Field
 from pymongo import ASCENDING, DESCENDING, IndexModel
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.cors import CORSMiddleware
+from starlette.responses import FileResponse
+from starlette.staticfiles import StaticFiles
 
 from clerk_auth import clerk_router
 from core import (ENV, IN_ENV, PERMS, agency_side, audit, base_url, brand_side, campaign_ids, clerk_has_password,
@@ -690,6 +693,21 @@ async def list_audit(campaign_id: Optional[str] = None, entity_id: Optional[str]
 app.include_router(api)
 app.include_router(workflow_router)
 app.include_router(clerk_router)
+
+# Single-service hosting: serve the built frontend from this app when the build is present.
+BUILD_DIR = Path(os.environ.get("FRONTEND_BUILD_DIR") or (Path(__file__).resolve().parent.parent / "frontend" / "build"))
+if (BUILD_DIR / "index.html").is_file():
+    if (BUILD_DIR / "static").is_dir():
+        app.mount("/static", StaticFiles(directory=BUILD_DIR / "static"), name="static")
+
+    @app.get("/{spa_path:path}", include_in_schema=False)
+    async def serve_frontend(spa_path: str):
+        if spa_path.startswith("api/"):
+            raise HTTPException(404, "Not found")
+        asset = (BUILD_DIR / spa_path).resolve()
+        if spa_path and BUILD_DIR.resolve() in asset.parents and asset.is_file():
+            return FileResponse(asset)
+        return FileResponse(BUILD_DIR / "index.html")
 
 app.add_middleware(
     CORSMiddleware,
