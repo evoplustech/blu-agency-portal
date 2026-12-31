@@ -55,10 +55,13 @@ def _client_ip(request: Request) -> str:
 def clerk_config():
     """What the frontend or app needs to start Clerk (the publishable key is public)."""
     key = _publishable_key()
+    secret = _secret_key()
     return {
-        "enabled": bool(key and _secret_key()),
+        "enabled": bool(key and secret),
         "publishable_key": key,
         "proxy_url": PROXY_PATH if _is_production() else "",
+        # Names only, never values: lets the app explain a bad deployment instead of hanging.
+        "missing": [n for n, v in (("CLERK_PUBLISHABLE_KEY", key), ("CLERK_SECRET_KEY", secret)) if not v],
     }
 
 
