@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import ClerkAuthProvider from "@/components/auth/ClerkAuthProvider";
 import SignInForm from "@/components/auth/SignInForm";
 import { MeContext, useApi, useGet, fmt } from "@/lib/api";
+import { API_BASE } from "@/lib/backend";
 import { inputCls } from "@/components/bits";
 import Shell from "@/components/Shell";
 import Dashboard from "@/pages/Dashboard";
@@ -101,7 +102,7 @@ function InvitePage() {
   const [error, setError] = useState("");
   useEffect(() => {
     localStorage.setItem(INVITE_KEY, token);
-    fetch(`${process.env.REACT_APP_BACKEND_URL}/api/invitations/lookup/${token}`)
+    fetch(`${API_BASE}/invitations/lookup/${token}`)
       .then(async (r) => (r.ok ? setInfo(await r.json()) : setError("This invitation link is not valid.")))
       .catch(() => setError("Could not load the invitation."));
   }, [token]);

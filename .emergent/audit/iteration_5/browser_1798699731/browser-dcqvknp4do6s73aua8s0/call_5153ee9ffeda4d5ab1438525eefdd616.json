@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcqvknp4do6s73aua8s0",
+ "submitted_at": "2026-12-31T06:47:09Z",
+ "findings": [
+  {
+   "title": "Configuration error screen has no retry or refresh action",
+   "severity": "MEDIUM",
+   "screen": "/sign-in signed-out startup with both Clerk keys missing",
+   "steps": "1. Intercepted /api/clerk/config with enabled:false and missing=[CLERK_PUBLISHABLE_KEY, CLERK_SECRET_KEY]. 2. Opened /sign-in. 3. Inspected visible text and controls.",
+   "observed": "No retry, refresh, or other actionable control is rendered; the operator must manually use the browser reload.",
+   "expected": "The configuration error screen should provide a visible way to retry or refresh, as required by Flow P.",
+   "evidence": "Visible page state contains only: “Sign-in is not available”, the missing configuration explanation, and “Add CLERK_PUBLISHABLE_KEY and CLERK_SECRET_KEY ... then restart the service.” ui.state() lists no buttons or links beyond the notifications region."
+  }
+ ],
+ "coverage": "Tested signed-out /sign-in with request interception stubbing /api/clerk/config to enabled:false and both Clerk keys missing. Actionable error, operator instructions, and no secret values were verified."
+}

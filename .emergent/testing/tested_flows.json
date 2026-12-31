@@ -296,6 +296,75 @@
       ],
       "why": "Owner-only access and safe navigation regression across roles",
       "status": "failed"
+    },
+    {
+      "flow": "O",
+      "name": "Configured sign-in and reviewer password access",
+      "screens": [
+        "/sign-in",
+        "/"
+      ],
+      "requirements": [
+        "R-234",
+        "R-001",
+        "R-217"
+      ],
+      "why": "Reported blank page and modified authentication bootstrap and password code",
+      "status": "passed",
+      "run": "7d2386894317dd77e0092b32d411d29133808d36"
+    },
+    {
+      "flow": "P",
+      "name": "Actionable missing configuration screen",
+      "screens": [
+        "/sign-in"
+      ],
+      "requirements": [
+        "R-234",
+        "R-236"
+      ],
+      "why": "New auth-unavailable message must immediately name missing variables",
+      "status": "failed",
+      "run": "7d2386894317dd77e0092b32d411d29133808d36"
+    },
+    {
+      "flow": "Q",
+      "name": "Owner portal navigation after bootstrap",
+      "screens": [
+        "/",
+        "/agencies",
+        "/campaigns",
+        "/campaigns/:id",
+        "/accounts",
+        "/approvals",
+        "/publications",
+        "/settings"
+      ],
+      "requirements": [
+        "R-234",
+        "R-230",
+        "R-232"
+      ],
+      "why": "Shared provider affects all portal screens and hosting regression explicitly requested",
+      "status": "passed",
+      "run": "7d2386894317dd77e0092b32d411d29133808d36"
+    },
+    {
+      "flow": "R",
+      "name": "Agency workspace after authentication",
+      "screens": [
+        "/workspace",
+        "/campaigns",
+        "/accounts"
+      ],
+      "requirements": [
+        "R-234",
+        "R-114",
+        "R-155"
+      ],
+      "why": "Shared provider affects agency access and workspace regression explicitly requested",
+      "status": "failed",
+      "run": "7d2386894317dd77e0092b32d411d29133808d36"
     }
   ]
 }

@@ -3,8 +3,9 @@ import axios from "axios";
 import { useAuth } from "@clerk/react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { API_BASE } from "@/lib/backend";
 
-const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const API = API_BASE;
 
 export const MeContext = createContext(null);
 export const useMe = () => useContext(MeContext);

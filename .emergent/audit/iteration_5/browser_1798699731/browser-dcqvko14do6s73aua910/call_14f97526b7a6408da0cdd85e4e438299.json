@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcqvko14do6s73aua910",
+ "submitted_at": "2026-12-31T06:47:57Z",
+ "findings": [
+  {
+   "title": "Workspace Posts to deliver metric changes from 0 to an em dash after reload",
+   "severity": "MEDIUM",
+   "screen": "/workspace",
+   "steps": "1. Sign in as flow5agency+clerk_test@example.com. 2. Open Agency workspace and wait for data. 3. Observe Posts to deliver = 0. 4. Navigate to Creator accounts, return to Agency workspace, and reload. 5. Observe Posts to deliver = –.",
+   "observed": "The Posts to deliver metric is 0 on first load but becomes an em dash after reload, creating an inconsistent/ambiguous count in the empty workspace.",
+   "expected": "The workspace should present stable, meaningful empty-state metrics after reload; with no assigned work, the Posts to deliver count should remain 0 (or have a consistent explicit empty-state value).",
+   "evidence": "Initial workspace state showed [311] link \"0 Posts to deliver\". After navigating away and returning via reload, state showed [487] link \"– Posts to deliver\" while the same empty workspace still displayed \"No briefs have been assigned to your agency yet.\""
+  }
+ ],
+ "coverage": "Tested sign-in, workspace initial load, Briefs, Creator accounts, and workspace reload. On reload the workspace summary changed one empty metric from 0 to an em dash."
+}
