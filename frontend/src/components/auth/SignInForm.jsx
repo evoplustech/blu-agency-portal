@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useSignIn } from "@clerk/react/legacy";
+import { useAuth, useClerk } from "@clerk/react";
+import { Navigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { inputCls } from "@/components/bits";
@@ -18,6 +20,8 @@ const msg = (e) => e?.errors?.[0]?.longMessage || e?.errors?.[0]?.message || e?.
 
 export default function SignInForm() {
   const { isLoaded, signIn, setActive } = useSignIn();
+  const { isLoaded: authLoaded, isSignedIn } = useAuth();
+  const clerk = useClerk();
   const [step, setStep] = useState("start");      // start | code | reset | reset_code
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
@@ -35,6 +39,28 @@ export default function SignInForm() {
       return true;
     }
     return false;
+  };
+
+  // Clerk refuses signIn.create while this browser still has a session attached.
+  // A live session means the user is already authorised: send them to the dashboard.
+  // A leftover one (signed out elsewhere, expired) is cleared so a fresh sign-in works.
+  const createSignIn = async (params) => {
+    if (clerk.session) {
+      window.location.assign("/");
+      return null;
+    }
+    try {
+      return await signIn.create(params);
+    } catch (e) {
+      const code = e?.errors?.[0]?.code || "";
+      if (!/already_signed_in|session_exists/i.test(code) && !/already signed in/i.test(msg(e))) throw e;
+      if (clerk.session) {
+        window.location.assign("/");
+        return null;
+      }
+      await Promise.all((clerk.client?.sessions || []).map((s) => s.remove().catch(() => {})));
+      return await signIn.create(params);
+    }
   };
 
   // Clerk may still want an emailed code (new device, or a second factor): keep that check.
@@ -76,13 +102,17 @@ export default function SignInForm() {
   }));
 
   const withPassword = () => run(async () => {
-    const res = await signIn.create({ identifier: identifier.trim(), password });
-    if (!(await finish(res))) await askForCode(res);
+    if (!identifier.includes("@")) {
+      setError("Sign in with your email address. Usernames are not enabled for this workspace.");
+      return;
+    }
+    const res = await createSignIn({ identifier: identifier.trim(), password });
+    if (res && !(await finish(res))) await askForCode(res);
   });
 
   const withEmailCode = () => run(async () => {
-    const res = await signIn.create({ identifier: identifier.trim() });
-    await askForCode(res);
+    const res = await createSignIn({ identifier: identifier.trim() });
+    if (res) await askForCode(res);
   });
 
   const submitCode = () => run(async () => {
@@ -95,7 +125,8 @@ export default function SignInForm() {
   });
 
   const startReset = () => run(async () => {
-    await signIn.create({ strategy: "reset_password_email_code", identifier: identifier.trim() });
+    const res = await createSignIn({ strategy: "reset_password_email_code", identifier: identifier.trim() });
+    if (!res) return;
     setCode("");
     setNewPassword("");
     setNote(`We emailed a six-digit code to ${identifier}. Enter it with the password you want to use.`);
@@ -107,7 +138,9 @@ export default function SignInForm() {
     if (!(await finish(res))) await askForCode(res);
   });
 
-  if (!isLoaded) return <p className="text-sm text-slate-500">Loading…</p>;
+  // Already signed in: no error screen, just open the dashboard.
+  if (authLoaded && isSignedIn) return <Navigate to="/" replace />;
+  if (!isLoaded || !authLoaded) return <p className="text-sm text-slate-500">Loading…</p>;
 
   const Err = error ? <p data-testid="signin-error" className="text-sm font-medium text-rose-700">{error}</p> : null;
   const Note = note && !error ? <p data-testid="signin-note" className="text-sm text-slate-600">{note}</p> : null;
@@ -167,8 +200,8 @@ export default function SignInForm() {
       </div>
       <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); withPassword(); }}>
         <div>
-          <label className="block text-sm font-medium text-[#0F1D3D]" htmlFor="bb-identifier">Email address</label>
-          <input id="bb-identifier" data-testid="signin-identifier-input" type="email" autoComplete="username" className={`${inputCls} mt-1.5`}
+          <label className="block text-sm font-medium text-[#0F1D3D]" htmlFor="bb-identifier">Email address or username</label>
+          <input id="bb-identifier" data-testid="signin-identifier-input" type="text" autoComplete="username" className={`${inputCls} mt-1.5`}
             placeholder="Enter your email address" value={identifier} onChange={(e) => setIdentifier(e.target.value)} />
         </div>
         <div>

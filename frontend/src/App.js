@@ -292,7 +292,7 @@ export default function App() {
           <Routes>
             <Route path="/sign-in/sso-callback" element={<AuthFrame><SignInPanel testid="sso-callback-panel"><AuthenticateWithRedirectCallback signInFallbackRedirectUrl="/" signUpFallbackRedirectUrl="/" /><p className="text-sm text-slate-500">Finishing sign-in…</p></SignInPanel></AuthFrame>} />
             <Route path="/sign-in/*" element={<AuthFrame><SignInPanel testid="sign-in-panel"><SignInForm /></SignInPanel></AuthFrame>} />
-            <Route path="/sign-up/*" element={<AuthFrame><SignInPanel testid="sign-up-panel"><SignUp routing="path" path="/sign-up" signInUrl="/sign-in" appearance={clerkCard} /></SignInPanel></AuthFrame>} />
+            <Route path="/sign-up/*" element={<><Show when="signed-in"><Navigate to="/" replace /></Show><Show when="signed-out"><AuthFrame><SignInPanel testid="sign-up-panel"><SignUp routing="path" path="/sign-up" signInUrl="/sign-in" appearance={clerkCard} /></SignInPanel></AuthFrame></Show></>} />
             <Route path="/invite/:token" element={<InvitePage />} />
             <Route path="/*" element={<>
               <Show when="signed-in"><Portal /></Show>
