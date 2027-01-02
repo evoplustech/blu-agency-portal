@@ -155,11 +155,11 @@ class AcceptIn(BaseModel):
     token: str
 
 
-@api.post("/invitations/accept")
-async def accept_invitation(body: AcceptIn, p: dict = Depends(principal)):
-    inv = await db.invitations.find_one({"token_hash": sha(body.token)}, {"_id": 0})
-    if not inv:
-        raise HTTPException(404, "Invitation not found")
+class ClaimIn(BaseModel):
+    invitation_id: str
+
+
+async def _accept_invitation(inv: dict, p: dict) -> dict:
     if invite_view(inv)["status"] != "pending":
         raise HTTPException(410, f'This invitation is {invite_view(inv)["status"]}')
     if inv.get("email") and inv["email"] != (p.get("email") or "").lower():
@@ -187,6 +187,34 @@ async def accept_invitation(body: AcceptIn, p: dict = Depends(principal)):
     await notify(await brand_side(inv["brand_id"]), "Invitation accepted",
                  f'{p.get("name")} accepted the {inv["kind"]} invitation.', "/agencies", brand_id=inv["brand_id"])
     return {"ok": True, "role": member["role"]}
+
+
+@api.get("/invitations/waiting-for-me")
+async def invitations_waiting_for_me(p: dict = Depends(principal)):
+    """An invitation already addressed to this verified email: no link to paste."""
+    email = (p.get("email") or "").lower()
+    if p["role"] or not email:
+        return []
+    rows = await db.invitations.find({"email": email, "status": "pending", "kind": {"$in": ["agency", "reviewer"]}},
+                                     {"_id": 0}).sort("created_at", -1).to_list(20)
+    return [invite_view(i) for i in rows if invite_view(i)["status"] == "pending"]
+
+
+@api.post("/invitations/claim")
+async def claim_invitation(body: ClaimIn, p: dict = Depends(principal)):
+    email = (p.get("email") or "").lower()
+    inv = await db.invitations.find_one({"id": body.invitation_id, "email": email}, {"_id": 0}) if email else None
+    if not inv:
+        raise HTTPException(404, "No invitation for this account")
+    return await _accept_invitation(inv, p)
+
+
+@api.post("/invitations/accept")
+async def accept_invitation(body: AcceptIn, p: dict = Depends(principal)):
+    inv = await db.invitations.find_one({"token_hash": sha(body.token)}, {"_id": 0})
+    if not inv:
+        raise HTTPException(404, "Invitation not found")
+    return await _accept_invitation(inv, p)
 
 
 # ---------- ownership ----------

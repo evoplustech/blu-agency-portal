@@ -169,6 +169,18 @@ function NoAccess({ me, refetch }) {
     }
     setBusy(false);
   };
+  const waiting = useGet("/invitations/waiting-for-me");
+  const claim = async (id) => {
+    setBusy(true);
+    setError("");
+    try {
+      await api.post("/invitations/claim", { invitation_id: id });
+      await refetch();
+    } catch (e) {
+      setError(e.message);
+    }
+    setBusy(false);
+  };
   useEffect(() => {
     const t = localStorage.getItem(INVITE_KEY);
     if (t) accept(t);
@@ -191,10 +203,30 @@ function NoAccess({ me, refetch }) {
       </AuthFrame>
     );
   }
+  const pending = waiting.data || [];
+  if (pending.length) {
+    return (
+      <AuthFrame>
+        <div data-testid="invite-waiting-page" className="w-full max-w-md rounded-2xl border border-[#DED8CC] bg-[#FFFDF7] p-8">
+          <h2 className="text-2xl font-semibold tracking-tight text-[#0F1D3D]">Join BluBridge</h2>
+          <p className="mt-3 text-sm text-slate-600">
+            {me.email} has been invited to {pending[0].kind === "agency" ? `coordinate ${pending[0].agency_name}` : "review campaigns"} on the BluBridge portal.
+          </p>
+          {error && <p data-testid="invite-waiting-error" className="mt-3 text-sm text-rose-700">{error}</p>}
+          <div className="mt-6 flex gap-2">
+            <Button data-testid="invite-waiting-accept" disabled={busy} className="bg-[#0B1B3C] hover:bg-[#15295A]" onClick={() => claim(pending[0].id)}>
+              Accept and continue
+            </Button>
+            <Button data-testid="invite-waiting-sign-out" variant="outline" onClick={() => signOut()}>Sign out</Button>
+          </div>
+        </div>
+      </AuthFrame>
+    );
+  }
   return (
     <AuthFrame>
-      <div data-testid="no-access-page" className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-8">
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">You need an invitation</h2>
+      <div data-testid="no-access-page" className="w-full max-w-md rounded-2xl border border-[#DED8CC] bg-[#FFFDF7] p-8">
+        <h2 className="text-2xl font-semibold tracking-tight text-[#0F1D3D]">You need an invitation</h2>
         <p className="mt-3 text-sm text-slate-600">
           {me.email} is signed in but does not belong to an organisation yet. Paste the private invitation link you received.
         </p>
